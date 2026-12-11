@@ -134,9 +134,7 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         session       TYPE clike
       RETURNING
-        VALUE(result) TYPE REF TO z2ui5_cl_agent_snapshot
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE REF TO z2ui5_cl_agent_snapshot.
 
   PROTECTED SECTION.
 
@@ -214,28 +212,20 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     METHODS fail
       IMPORTING
-        text TYPE string
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        text TYPE string.
 
-    METHODS check_enabled
-      RAISING
-        z2ui5_cx_ui5_util_error.
+    METHODS check_enabled.
 
     METHODS rows_of
       IMPORTING
         val           TYPE clike
         default_value TYPE i
       RETURNING
-        VALUE(result) TYPE i
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE i.
 
     METHODS load
       IMPORTING
-        session TYPE clike
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        session TYPE clike.
 
     "! Takes the session for this act: two calls on one session (an MCP
     "! client calls tools in parallel) both ran the app's main( ) and both
@@ -243,9 +233,7 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
     "! The second finds changed_at moved and is refused before anything
     "! runs. Committed at once: abap2UI5 rolls back around main( ), which
     "! would take the claim and its row lock with it.
-    METHODS claim
-      RAISING
-        z2ui5_cx_ui5_util_error.
+    METHODS claim.
 
     "! Gives a claimed session back after a refused act - as it was.
     METHODS release.
@@ -265,9 +253,7 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         json          TYPE clike
         array         TYPE abap_bool DEFAULT abap_false
       RETURNING
-        VALUE(result) TYPE ty_t_input
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE ty_t_input.
 
     TYPES:
       BEGIN OF ty_s_member,
@@ -293,9 +279,7 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         t_value       TYPE ty_t_input
       RETURNING
-        VALUE(result) TYPE string_table
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE string_table.
 
     "! masked: the value is masked in the audit log (is_protected( )) -
     "! a refusal does not repeat it, its text lands in the audit log too.
@@ -307,18 +291,14 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         label         TYPE string
         masked        TYPE abap_bool DEFAULT abap_false
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS find_action
       IMPORTING
         event         TYPE string
         has_row       TYPE abap_bool
       RETURNING
-        VALUE(result) TYPE z2ui5_cl_agent_snapshot=>ty_s_action
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE z2ui5_cl_agent_snapshot=>ty_s_action.
 
     "! The checked action once more, from the snapshot the values or the
     "! pick changed - refused when it is gone or no longer the event whose
@@ -329,9 +309,7 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         event         TYPE string
         refusal       TYPE string
       RETURNING
-        VALUE(result) TYPE z2ui5_cl_agent_snapshot=>ty_s_action
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE z2ui5_cl_agent_snapshot=>ty_s_action.
 
     METHODS event_args
       IMPORTING
@@ -340,9 +318,7 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         row_raw       TYPE string
         t_picked      TYPE ty_t_int OPTIONAL
       RETURNING
-        VALUE(result) TYPE z2ui5_cl_agent_viewxml=>ty_t_val
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE z2ui5_cl_agent_viewxml=>ty_t_val.
 
     "! The 0-based row of row_raw, checked against the table's rows; -1
     "! without a row.
@@ -352,9 +328,7 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         count         TYPE i
         row_raw       TYPE string
       RETURNING
-        VALUE(result) TYPE i
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE i.
 
     "! A selection dialog's confirm picks a row (see the implementation) -
     "! the selected rows, 0-based, in model order.
@@ -363,9 +337,7 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         is_action     TYPE z2ui5_cl_agent_snapshot=>ty_s_action
         row_raw       TYPE string
       RETURNING
-        VALUE(result) TYPE ty_t_int
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE ty_t_int.
 
     "! A pending value set - in its place when the path is pending already.
     METHODS pending_set
@@ -454,15 +426,11 @@ CLASS z2ui5_cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
     METHODS send
       IMPORTING
         is_action TYPE z2ui5_cl_agent_snapshot=>ty_s_action
-        t_arg     TYPE z2ui5_cl_agent_viewxml=>ty_t_val
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        t_arg     TYPE z2ui5_cl_agent_viewxml=>ty_t_val.
 
     METHODS close_layer
       IMPORTING
-        slot TYPE string
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        slot TYPE string.
 
     "! Discard what the app left open in the LUW: abap2UI5 rolls back after
     "! main( ) only when main( ) returns and the app is not stateful - after
