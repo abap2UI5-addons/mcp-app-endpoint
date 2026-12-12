@@ -474,15 +474,14 @@ CLASS z2ui5_cl_agent_viewxml DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE abap_bool.
 
+    "! Raises z2ui5_cx_ui5_util_error: an operator it does not know
     CLASS-METHODS apply_op
       IMPORTING
         op            TYPE string
         a             TYPE ty_s_val
         b             TYPE ty_s_val
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS peek
       RETURNING
@@ -493,35 +492,30 @@ CLASS z2ui5_cl_agent_viewxml DEFINITION PUBLIC FINAL CREATE PUBLIC.
         found         TYPE abap_bool
         VALUE(result) TYPE ty_s_token.
 
+    "! Raises z2ui5_cx_ui5_util_error: the expression does not parse
     METHODS parse_ternary
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
+    "! Raises z2ui5_cx_ui5_util_error: the expression does not parse
     METHODS parse_binary
       IMPORTING
         level         TYPE i
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
+    "! Raises z2ui5_cx_ui5_util_error: the expression does not parse
     METHODS parse_postfix
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
+    "! Raises z2ui5_cx_ui5_util_error: the expression does not parse
     METHODS parse_primary
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
-    METHODS fail
-      RAISING
-        z2ui5_cx_ui5_util_error.
+    "! Raises z2ui5_cx_ui5_util_error: the expression does not parse
+    METHODS fail.
 
 ENDCLASS.
 
