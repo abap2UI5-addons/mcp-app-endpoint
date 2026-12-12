@@ -27,7 +27,7 @@ CLASS /z2ui5/cx_agent_llm DEFINITION PUBLIC INHERITING FROM cx_static_check FINA
     METHODS constructor
       IMPORTING
         textid      LIKE textid OPTIONAL
-        !previous   LIKE previous OPTIONAL
+        previous    LIKE previous OPTIONAL
         kind        TYPE clike OPTIONAL
         text        TYPE clike OPTIONAL
         http_status TYPE i OPTIONAL
