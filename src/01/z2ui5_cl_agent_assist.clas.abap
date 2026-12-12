@@ -142,9 +142,7 @@ CLASS z2ui5_cl_agent_assist DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         session       TYPE clike
       RETURNING
-        VALUE(result) TYPE string
-      RAISING
-        z2ui5_cx_ui5_util_error.
+        VALUE(result) TYPE string.
 
     "! The JSON schema of an answer.
     CLASS-METHODS get_schema
