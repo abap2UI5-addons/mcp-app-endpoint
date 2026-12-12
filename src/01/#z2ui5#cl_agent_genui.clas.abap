@@ -470,9 +470,9 @@ CLASS /z2ui5/cl_agent_genui IMPLEMENTATION.
           DATA lv_row LIKE LINE OF lt_row.
             DATA temp43 TYPE string.
             DATA lv_base LIKE temp43.
-            DATA temp44 TYPE i.
-            DATA temp8 TYPE string.
-            DATA lv_model LIKE temp8.
+            DATA temp44 TYPE string.
+              DATA temp8 TYPE i.
+            DATA lv_model LIKE temp44.
             DATA lt_member TYPE string_table.
             DATA lv_member LIKE LINE OF lt_member.
               DATA lv_name TYPE string.
@@ -530,13 +530,13 @@ CLASS /z2ui5/cl_agent_genui IMPLEMENTATION.
               temp43 = `/`.
             ENDIF.
             lv_base = temp43.
-            temp44 = lv_row.
             IF is_table = abap_true.
-              temp8 = |{ ls_dataset-path }/{ temp44 - 1 }/|.
+              temp8 = lv_row.
+              temp44 = |{ ls_dataset-path }/{ temp8 - 1 }/|.
             ELSE.
-              temp8 = |{ ls_dataset-path }/|.
+              temp44 = |{ ls_dataset-path }/|.
             ENDIF.
-            lv_model = temp8.
+            lv_model = temp44.
             lt_member = lo_json->members( lv_base ).
             LOOP AT lt_member INTO lv_member.
               lv_name = to_upper( lv_member ).
@@ -786,7 +786,8 @@ CLASS /z2ui5/cl_agent_genui IMPLEMENTATION.
             CLEAR temp52.
           ENDIF.
           IF lt_evt IS NOT INITIAL.
-            temp10 = | \| events { concat_lines_of( table = lt_evt sep = ` ` ) }|.
+            temp10 = | \| events { concat_lines_of( table = lt_evt
+sep = ` ` ) }|.
           ELSE.
             CLEAR temp10.
           ENDIF.
@@ -833,7 +834,8 @@ sep = ` ` ) }| &&
         CLEAR temp55.
       ENDIF.
       IF lt_evt IS NOT INITIAL.
-        temp13 = | \| events { concat_lines_of( table = lt_evt sep = ` ` ) }|.
+        temp13 = | \| events { concat_lines_of( table = lt_evt
+sep = ` ` ) }|.
       ELSE.
         CLEAR temp13.
       ENDIF.
@@ -947,7 +949,8 @@ sep = `, ` ) }|.
           CLEAR temp61.
         ENDIF.
         IF ls_event-t_arg IS NOT INITIAL.
-          temp16 = |; args may be { concat_lines_of( table = ls_event-t_arg sep = `, ` ) } - in this order, leave out only from the end|.
+          temp16 = |; args may be { concat_lines_of( table = ls_event-t_arg
+sep = `, ` ) } - in this order, leave out only from the end|.
         ELSE.
           temp16 = `; no args`.
         ENDIF.
@@ -961,7 +964,8 @@ sep = `, ` ) }|.
     temp62-content = concat_lines_of( table = lt_line sep = cl_abap_char_utilities=>newline ).
     INSERT temp62 INTO TABLE lt_message.
 
-    IF /z2ui5/cl_agent_settings=>check_llm( item = /z2ui5/cl_agent_settings=>cs_llm-genui_repair default_value = abap_true ) = abap_true.
+    IF /z2ui5/cl_agent_settings=>check_llm( item = /z2ui5/cl_agent_settings=>cs_llm-genui_repair
+default_value = abap_true ) = abap_true.
       temp63 = 2.
     ELSE.
       temp63 = 1.
@@ -1202,7 +1206,9 @@ sep = `, ` ) }|.
     DATA temp1 TYPE xsdboolean.
     READ TABLE mt_vocab WITH KEY control = control kind = `L` TRANSPORTING NO FIELDS.
     temp80 = sy-subrc.
-    temp1 = boolc( control = `sap.ui.core.HTML` OR control = `sap.m.Shell` OR control = `sap.m.Dialog` OR control = `sap.m.Popover` OR control = `sap.ui.core.CustomData` OR temp80 = 0 ).
+    temp1 = boolc( control = `sap.ui.core.HTML` OR control = `sap.m.Shell` OR control = `sap.m.Dialog`
+OR control = `sap.m.Popover` OR control = `sap.ui.core.CustomData`
+OR temp80 = 0 ).
     result = temp1. "#EC CI_SORTSEQ
 
   ENDMETHOD.
@@ -1717,7 +1723,8 @@ sep = `, ` ) }|.
           INSERT ls_event-event INTO TABLE lt_name.
         ENDLOOP.
         IF lt_name IS NOT INITIAL.
-          temp97 = |; allowed: { concat_lines_of( table = lt_name sep = `, ` ) }|.
+          temp97 = |; allowed: { concat_lines_of( table = lt_name
+sep = `, ` ) }|.
         ELSE.
           temp97 = `; the app allows none`.
         ENDIF.
@@ -1736,7 +1743,8 @@ sep = `, ` ) }|.
         sy-tabix = temp100.
         IF NOT temp98 = 0.
           IF ls_event-t_arg IS NOT INITIAL.
-            temp101 = |; allowed: { concat_lines_of( table = ls_event-t_arg sep = `, ` ) }|.
+            temp101 = |; allowed: { concat_lines_of( table = ls_event-t_arg
+sep = `, ` ) }|.
           ELSE.
             temp101 = `; it takes none`.
           ENDIF.
@@ -1960,7 +1968,9 @@ sep = `, ` ) }|.
         ELSE.
           CLEAR temp5.
         ENDIF.
-        temp107 = |\{path:'{ ls_dataset-path }',templateShareable:false,sorter:\{path:'{ lv_sort }'| && |,descending:{ temp19 }| && |{ temp5 }\}\}|.
+        temp107 = |\{path:'{ ls_dataset-path }',templateShareable:false,sorter:\{path:'{ lv_sort }'| &&
+|,descending:{ temp19 }| &&
+|{ temp5 }\}\}|.
       ENDIF.
       element->a( n = lv_list_agg
                   v = temp107 ).

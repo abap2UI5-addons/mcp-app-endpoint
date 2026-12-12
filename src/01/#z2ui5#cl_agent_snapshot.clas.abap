@@ -1244,7 +1244,10 @@ DATA lt_seg TYPE temp3.
         ASSERT 1 = 0.
       ENDIF.
       ls_field = <temp22>.
-      temp1 = boolc( is_secret( ls_field-id ) = abap_true OR /z2ui5/cl_agent_settings=>check_sensitive( app = mv_app path = ls_field-path name = ls_field-name ) = abap_true ).
+      temp1 = boolc( is_secret( ls_field-id ) = abap_true
+OR /z2ui5/cl_agent_settings=>check_sensitive( app = mv_app
+path = ls_field-path
+name = ls_field-name ) = abap_true ).
       result = temp1.
     ELSE.
       temp25 = sy-tabix.
@@ -1396,8 +1399,10 @@ DATA lt_seg TYPE temp3.
     DATA temp88 LIKE sy-subrc.
       DATA temp89 TYPE /z2ui5/cl_agent_snapshot=>ty_s_text_source.
     lv_text = /z2ui5/cl_agent_viewxml=>clip( val ).
-    READ TABLE mt_text WITH KEY table_line = lv_text TRANSPORTING NO FIELDS.
-    temp88 = sy-subrc.
+    IF NOT ( lv_text IS INITIAL ).
+      READ TABLE mt_text WITH KEY table_line = lv_text TRANSPORTING NO FIELDS.
+      temp88 = sy-subrc.
+    ENDIF.
     IF lv_text IS INITIAL OR temp88 = 0 OR lines( mt_text ) >= c_max_texts. "#EC CI_SORTSEQ
       RETURN.
     ENDIF.
@@ -1591,8 +1596,10 @@ DATA lt_seg TYPE temp3.
 
     " the title and the table labels are not repeated as texts
     LOOP AT mt_text INTO lv_text.
-      READ TABLE mt_table WITH KEY label = lv_text TRANSPORTING NO FIELDS.
-      temp98 = sy-subrc.
+      IF NOT ( lv_text = mv_title ).
+        READ TABLE mt_table WITH KEY label = lv_text TRANSPORTING NO FIELDS.
+        temp98 = sy-subrc.
+      ENDIF.
       IF lv_text = mv_title OR temp98 = 0. "#EC CI_SORTSEQ
         CONTINUE.
       ENDIF.
@@ -1668,9 +1675,11 @@ DATA lt_seg TYPE temp3.
       lv_text_type = lo_json->get_node_type( lv_text_path ).
       lv_text = ``.
       TRY.
-          IF lv_text_type = /z2ui5/if_agent_ajs_types=>node_type-object OR lv_text_type = /z2ui5/if_agent_ajs_types=>node_type-array.
+          IF lv_text_type = /z2ui5/if_agent_ajs_types=>node_type-object
+OR lv_text_type = /z2ui5/if_agent_ajs_types=>node_type-array.
             temp100 = lo_json->slice( lv_text_path )->stringify( ).
-          ELSEIF lv_text_type = /z2ui5/if_agent_ajs_types=>node_type-null OR lv_text_type IS INITIAL.
+          ELSEIF lv_text_type = /z2ui5/if_agent_ajs_types=>node_type-null
+OR lv_text_type IS INITIAL.
             temp100 = ``.
           ELSE.
             temp100 = lo_json->get( lv_text_path ).
@@ -1770,7 +1779,8 @@ DATA lt_seg TYPE temp3.
         WHEN `START_TIMER`.
           IF lv_method_type = /z2ui5/if_agent_ajs_types=>node_type-string AND lv_method IS NOT INITIAL.
             ls_ms = /z2ui5/cl_agent_viewxml=>describe_arg( lv_text ).
-            IF ls_ms-static = abap_true AND ls_ms-val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-number AND ls_ms-val-num <> 0.
+            IF ls_ms-static = abap_true AND ls_ms-val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-number
+AND ls_ms-val-num <> 0.
               temp108 = ls_ms-val-str.
             ELSE.
               temp108 = `0`.
@@ -1997,9 +2007,12 @@ DATA lt_seg TYPE temp3.
           lv_all_text = abap_false.
           IF ls_part-is_path = abap_true AND ls_part-model IS INITIAL AND ls_part-formatter = abap_false.
             IF ls_part-relative = abap_true.
-              temp116 = resolve_ref( ref = ls_part-path ctx = ctx row = row ).
+              temp116 = resolve_ref( ref = ls_part-path
+ctx = ctx
+row = row ).
             ELSE.
-              temp116 = model_get( model_key = ctx-model_key path = ls_part-path ).
+              temp116 = model_get( model_key = ctx-model_key
+path = ls_part-path ).
             ENDIF.
             ls_val = temp116.
             IF ls_val-kind <> /z2ui5/cl_agent_viewxml=>cs_kind-undefined AND ls_val-kind <> /z2ui5/cl_agent_viewxml=>cs_kind-null.
@@ -2449,7 +2462,9 @@ DATA lt_seg TYPE temp3.
       " the placeholder tells them apart
       lr_label->uses = lr_label->uses + 1.
       IF lr_label->uses > 1.
-        temp124 = text_of( node = node name = `placeholder` ctx = ctx ).
+        temp124 = text_of( node = node
+name = `placeholder`
+ctx = ctx ).
       ELSE.
         CLEAR temp124.
       ENDIF.
@@ -2585,10 +2600,20 @@ DATA lt_seg TYPE temp3.
     ENDIF.
 
     " two checks: the 7.02 downport puts one xsdbool( ) on one line
-    temp6 = boolc( bool( node = node name = `editable` ctx = ctx default_value = abap_true ) = abap_true AND bool( node = node name = `enabled` ctx = ctx default_value = abap_true ) = abap_true ).
+    temp6 = boolc( bool( node = node
+name = `editable`
+ctx = ctx
+default_value = abap_true ) = abap_true
+AND bool( node = node
+name = `enabled`
+ctx = ctx
+default_value = abap_true ) = abap_true ).
     lv_editable = temp6.
     IF lv_editable = abap_true.
-      temp7 = boolc( bool( node = node name = `displayOnly` ctx = ctx default_value = abap_false ) = abap_false ).
+      temp7 = boolc( bool( node = node
+name = `displayOnly`
+ctx = ctx
+default_value = abap_false ) = abap_false ).
       lv_editable = temp7.
     ENDIF.
     /z2ui5/cl_agent_viewxml=>attr( EXPORTING node   = node
@@ -2601,7 +2626,12 @@ DATA lt_seg TYPE temp3.
     READ TABLE mt_label INDEX ctx-label INTO ls_label.
     temp8 = boolc( sy-subrc = 0 AND ls_label-required = abap_true ).
     lv_label_required = temp8.
-    temp9 = boolc( bool( node = node name = `required` ctx = ctx default_value = abap_false ) = abap_true OR ( lv_found = abap_true AND lv_required = abap_true ) OR lv_label_required = abap_true ).
+    temp9 = boolc( bool( node = node
+name = `required`
+ctx = ctx
+default_value = abap_false ) = abap_true
+OR ( lv_found = abap_true AND lv_required = abap_true )
+OR lv_label_required = abap_true ).
     lv_required_all = temp9.
 
     lv_name = name_of_path( ls_binding-path ).
@@ -2699,7 +2729,8 @@ DATA lt_seg TYPE temp3.
                               node  = node
                               local = agg ).
     IF lv_agg > 0.
-      temp130 = node( doc = ctx-doc id = lv_agg )-t_child.
+      temp130 = node( doc = ctx-doc
+id = lv_agg )-t_child.
     ELSE.
       temp130 = node-t_child.
     ENDIF.
@@ -2919,7 +2950,11 @@ DATA lt_seg TYPE temp3.
       IF override IS NOT INITIAL.
         temp137 = override.
       ELSE.
-        temp137 = action_label( node = node ctx = ctx name = name trigger = ls_attr-name field = field ).
+        temp137 = action_label( node = node
+ctx = ctx
+name = name
+trigger = ls_attr-name
+field = field ).
       ENDIF.
       lv_label = temp137.
       lv_enabled = bool( node          = node
@@ -3392,7 +3427,9 @@ DATA lt_seg TYPE temp3.
       IF lv_found = abap_false.
         temp163 = `Error`.
       ELSE.
-        temp163 = text_of_raw( raw = lv_type_raw ctx = ctx row = lv_row ).
+        temp163 = text_of_raw( raw = lv_type_raw
+ctx = ctx
+row = lv_row ).
       ENDIF.
       lv_type_value = temp163.
       lv_type = message_type( lv_type_value ).
@@ -3484,8 +3521,8 @@ DATA lt_seg TYPE temp3.
     DATA lv_label TYPE string.
     DATA ls_rows TYPE /z2ui5/cl_agent_snapshot=>ty_s_val.
     DATA temp167 TYPE i.
-    DATA temp65 TYPE i.
-    DATA lv_row_count LIKE temp65.
+      DATA temp65 TYPE i.
+    DATA lv_row_count LIKE temp167.
     DATA lv_col_agg TYPE i.
       DATA lv_items_agg TYPE i.
       DATA temp168 TYPE /z2ui5/cl_agent_viewxml=>ty_t_int.
@@ -3647,13 +3684,13 @@ DATA lt_seg TYPE temp3.
     ls_rows = model_get( model_key  = ctx-model_key
                                path       = lv_bpath
                                check_json = abap_false ).
-    temp167 = ls_rows-num.
     IF ls_rows-kind = /z2ui5/cl_agent_viewxml=>cs_kind-array.
-      temp65 = temp167.
+      temp65 = ls_rows-num.
+      temp167 = temp65.
     ELSE.
-      CLEAR temp65.
+      CLEAR temp167.
     ENDIF.
-    lv_row_count = temp65.
+    lv_row_count = temp167.
 
     " the template: the one control of the bound aggregation
     lv_col_agg = child_agg( doc   = ctx-doc
@@ -3664,7 +3701,8 @@ DATA lt_seg TYPE temp3.
                                       node  = node
                                       local = agg ).
       IF lv_items_agg > 0.
-        temp168 = node( doc = ctx-doc id = lv_items_agg )-t_child.
+        temp168 = node( doc = ctx-doc
+id = lv_items_agg )-t_child.
       ELSE.
         temp168 = node-t_child.
       ENDIF.
@@ -3708,7 +3746,8 @@ DATA lt_seg TYPE temp3.
                                       local = `cells` ).
       IF lv_cells_agg > 0 OR /z2ui5/cl_agent_viewxml=>control_name( ls_template ) = `sap.m.ColumnListItem`.
         IF lv_cells_agg > 0.
-          temp172 = node( doc = ctx-doc id = lv_cells_agg )-t_child.
+          temp172 = node( doc = ctx-doc
+id = lv_cells_agg )-t_child.
         ELSE.
           temp172 = ls_template-t_child.
         ENDIF.
@@ -3806,7 +3845,8 @@ DATA lt_seg TYPE temp3.
                                           node  = ls_col
                                           local = `label` ).
           IF lv_label_agg > 0.
-            temp179 = node( doc = ctx-doc id = lv_label_agg )-t_child.
+            temp179 = node( doc = ctx-doc
+id = lv_label_agg )-t_child.
           ELSE.
             temp179 = ls_col-t_child.
           ENDIF.
@@ -3916,7 +3956,10 @@ DATA lt_seg TYPE temp3.
     " selection
     IF dialog = abap_true.
       " a selection dialog always selects: one row (a pick confirms) or several
-      IF bool( node = node name = `multiSelect` ctx = ctx default_value = abap_false ) = abap_true.
+      IF bool( node = node
+name = `multiSelect`
+ctx = ctx
+default_value = abap_false ) = abap_true.
         temp190 = `Multi`.
       ELSE.
         temp190 = `Single`.
@@ -3931,15 +3974,19 @@ DATA lt_seg TYPE temp3.
                                               name  = `selectionMode`
                                     IMPORTING found = lv_found ).
       IF lv_found = abap_true.
-        temp191 = text_of( node = node name = `selectionMode` ctx = ctx ).
+        temp191 = text_of( node = node
+name = `selectionMode`
+ctx = ctx ).
       ELSE.
         temp191 = `MultiToggle`.
       ENDIF.
       lv_mode = temp191.
     ENDIF.
-    IF find( val = lv_mode sub = `Multi` ) >= 0.
+    IF find( val = lv_mode
+sub = `Multi` ) >= 0.
       temp192 = `Multi`.
-    ELSEIF find( val = lv_mode sub = `Single` ) >= 0.
+    ELSEIF find( val = lv_mode
+sub = `Single` ) >= 0.
       temp192 = `Single`.
     ELSE.
       temp192 = `None`.
@@ -3992,8 +4039,10 @@ DATA lt_seg TYPE temp3.
     IF ls_table-selection_mode = `None`.
       CLEAR ls_table-selection_field.
     ENDIF.
-    READ TABLE ls_table-t_editable WITH KEY table_line = ls_table-selection_field TRANSPORTING NO FIELDS.
-    temp194 = sy-subrc.
+    IF ls_table-selection_field IS NOT INITIAL.
+      READ TABLE ls_table-t_editable WITH KEY table_line = ls_table-selection_field TRANSPORTING NO FIELDS.
+      temp194 = sy-subrc.
+    ENDIF.
     IF ls_table-selection_field IS NOT INITIAL AND NOT temp194 = 0. "#EC CI_SORTSEQ
       INSERT ls_table-selection_field INTO TABLE ls_table-t_editable.
     ENDIF.
@@ -4025,8 +4074,10 @@ DATA lt_seg TYPE temp3.
         temp197-val = ls_val.
         INSERT temp197 INTO TABLE ls_row-t_cell.
       ENDLOOP.
-      READ TABLE ls_row-t_cell WITH KEY name = ls_table-selection_field TRANSPORTING NO FIELDS.
-      temp198 = sy-subrc.
+      IF ls_table-selection_field IS NOT INITIAL.
+        READ TABLE ls_row-t_cell WITH KEY name = ls_table-selection_field TRANSPORTING NO FIELDS.
+        temp198 = sy-subrc.
+      ENDIF.
       IF ls_table-selection_field IS NOT INITIAL AND NOT temp198 = 0. "#EC CI_SORTSEQ
         CLEAR temp199.
         temp199-name = ls_table-selection_field.
@@ -4104,7 +4155,8 @@ DATA lt_seg TYPE temp3.
             CLEAR temp200.
             INSERT lv_sub INTO TABLE temp200.
             IF lv_sub_agg = abap_true.
-              temp70 = controls_of( doc = ctx-doc t_child = ls_sub-t_child ).
+              temp70 = controls_of( doc = ctx-doc
+t_child = ls_sub-t_child ).
             ELSE.
               temp70 = temp200.
             ENDIF.
@@ -4164,10 +4216,23 @@ DATA lt_seg TYPE temp3.
     " two checks: the 7.02 downport puts one xsdbool( ) on one line
     DATA temp13 TYPE xsdboolean.
       DATA temp14 TYPE xsdboolean.
-    temp13 = boolc( bool( node = node name = `editable` ctx = ctx row = row default_value = abap_true ) = abap_true AND bool( node = node name = `enabled` ctx = ctx row = row default_value = abap_true ) = abap_true ).
+    temp13 = boolc( bool( node = node
+name = `editable`
+ctx = ctx
+row = row
+default_value = abap_true ) = abap_true
+AND bool( node = node
+name = `enabled`
+ctx = ctx
+row = row
+default_value = abap_true ) = abap_true ).
     result = temp13.
     IF result = abap_true.
-      temp14 = boolc( bool( node = node name = `displayOnly` ctx = ctx row = row default_value = abap_false ) = abap_false ).
+      temp14 = boolc( bool( node = node
+name = `displayOnly`
+ctx = ctx
+row = row
+default_value = abap_false ) = abap_false ).
       result = temp14.
     ENDIF.
 
@@ -4367,7 +4432,8 @@ DATA lt_seg TYPE temp3.
                                      node  = ls_col
                                      local = `header` ).
     IF lv_header_agg > 0.
-      temp206 = node( doc = ctx-doc id = lv_header_agg )-t_child.
+      temp206 = node( doc = ctx-doc
+id = lv_header_agg )-t_child.
     ELSE.
       temp206 = ls_col-t_child.
     ENDIF.
@@ -4829,7 +4895,8 @@ DATA lt_seg TYPE temp3.
     IF lv_len < 0.
       RETURN.
     ENDIF.
-    temp17 = boolc( substring( val = val off = lv_len ) = suffix ).
+    temp17 = boolc( substring( val = val
+off = lv_len ) = suffix ).
     result = temp17.
 
   ENDMETHOD.

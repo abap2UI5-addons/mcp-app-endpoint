@@ -115,10 +115,16 @@ CLASS /z2ui5/cl_agent_llm_claude IMPLEMENTATION.
     " two checks: the 7.02 downport puts one xsdbool( ) on one line
     DATA temp1 TYPE xsdboolean.
       DATA temp2 TYPE xsdboolean.
-    temp1 = boolc( NOT ( model CP `*claude-haiku*` OR model CP `*claude-3*` OR model CP `*claude-sonnet-4-5*` OR model CP `*claude-sonnet-4-2*` ) ).
+    temp1 = boolc( NOT ( model CP `*claude-haiku*`
+OR model CP `*claude-3*`
+OR model CP `*claude-sonnet-4-5*`
+OR model CP `*claude-sonnet-4-2*` ) ).
     result = temp1.
     IF result = abap_true.
-      temp2 = boolc( NOT ( model CP `*claude-sonnet-4-0*` OR model CP `*claude-opus-4-1*` OR model CP `*claude-opus-4-2*` OR model CP `*claude-opus-4-0*` ) ).
+      temp2 = boolc( NOT ( model CP `*claude-sonnet-4-0*`
+OR model CP `*claude-opus-4-1*`
+OR model CP `*claude-opus-4-2*`
+OR model CP `*claude-opus-4-0*` ) ).
       result = temp2.
     ENDIF.
 
@@ -127,7 +133,10 @@ CLASS /z2ui5/cl_agent_llm_claude IMPLEMENTATION.
   METHOD takes_fallback.
 
     DATA temp3 TYPE xsdboolean.
-    temp3 = boolc( model CP `*claude-fable-5*` OR model CP `*claude-mythos-5*` OR model CP `*claude-opus-5*` OR model CP `*claude-sonnet-5-5*` ).
+    temp3 = boolc( model CP `*claude-fable-5*`
+OR model CP `*claude-mythos-5*`
+OR model CP `*claude-opus-5*`
+OR model CP `*claude-sonnet-5-5*` ).
     result = temp3.
 
   ENDMETHOD.

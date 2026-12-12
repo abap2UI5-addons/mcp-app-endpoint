@@ -660,7 +660,8 @@ CLASS /z2ui5/cl_agent_settings IMPLEMENTATION.
     lv_filter = to_upper( condense( filter ) ).
     LOOP AT result REFERENCE INTO lr_app.
       lv_tabix = sy-tabix.
-      temp5 = boolc( lv_filter IS NOT INITIAL AND find( val = lr_app->app sub = lv_filter ) < 0 ).
+      temp5 = boolc( lv_filter IS NOT INITIAL AND find( val = lr_app->app
+sub = lv_filter ) < 0 ).
       lv_drop = temp5.
       IF lv_drop = abap_false AND lr_app->source = `interface`.
         check_app( EXPORTING app    = lr_app->app

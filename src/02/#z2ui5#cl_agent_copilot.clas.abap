@@ -313,7 +313,8 @@ CLASS /z2ui5/cl_agent_copilot IMPLEMENTATION.
              INTO TABLE lt_value.
     ENDLOOP.
     IF lt_value IS NOT INITIAL.
-      temp8 = | - fill { concat_lines_of( table = lt_value sep = `, ` ) }|.
+      temp8 = | - fill { concat_lines_of( table = lt_value
+sep = `, ` ) }|.
     ELSE.
       CLEAR temp8.
     ENDIF.
@@ -364,7 +365,9 @@ CLASS /z2ui5/cl_agent_copilot IMPLEMENTATION.
                                                     app       = client->get_app( session )
                                           IMPORTING t_refused = lt_refused ).
     IF lt_refused IS NOT INITIAL.
-      temp11 = | Not filled - the app does not take it, enter it on the screen yourself: | && |{ concat_lines_of( table = lt_refused sep = `; ` ) }|.
+      temp11 = | Not filled - the app does not take it, enter it on the screen yourself: | &&
+|{ concat_lines_of( table = lt_refused
+sep = `; ` ) }|.
     ELSE.
       CLEAR temp11.
     ENDIF.

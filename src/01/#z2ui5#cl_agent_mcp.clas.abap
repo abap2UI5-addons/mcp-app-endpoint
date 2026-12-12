@@ -206,7 +206,8 @@ CLASS /z2ui5/cl_agent_mcp IMPLEMENTATION.
     IF server IS BOUND.
       temp37 = /z2ui5/cl_ui5_util_http=>factory( server ).
     ELSE.
-      temp37 = /z2ui5/cl_ui5_util_http=>factory_cloud( req = req res = res ).
+      temp37 = /z2ui5/cl_ui5_util_http=>factory_cloud( req = req
+res = res ).
     ENDIF.
     lo_http = temp37.
     TRY.
@@ -573,9 +574,12 @@ DATA lt_version TYPE temp1.
                                   error_text = lv_text
                                   result     = lv_result ).
             IF lv_code IS NOT INITIAL.
-              temp46 = rpc_error( id = lv_id code = lv_code text = lv_text ).
+              temp46 = rpc_error( id = lv_id
+code = lv_code
+text = lv_text ).
             ELSE.
-              temp46 = rpc_result( id = lv_id result = lv_result ).
+              temp46 = rpc_result( id = lv_id
+result = lv_result ).
             ENDIF.
             result = temp46.
           WHEN OTHERS.
@@ -651,7 +655,8 @@ DATA lt_version TYPE temp2.
     IF /z2ui5/cl_agent_settings=>check_enabled( ) = abap_true.
       temp50 = `The endpoint is enabled.`.
     ELSE.
-      temp50 = |The endpoint is DISABLED on this system - every tool call is refused until an administrator | && |enables it (app { /z2ui5/cl_agent_settings=>get_admin_app( ) }).|.
+      temp50 = |The endpoint is DISABLED on this system - every tool call is refused until an administrator | &&
+|enables it (app { /z2ui5/cl_agent_settings=>get_admin_app( ) }).|.
     ENDIF.
     lv_state = temp50.
     lv_instructions = |Operate the abap2UI5 apps of this SAP system as the SAP user { sy-uname }, through the apps' own logic | &&

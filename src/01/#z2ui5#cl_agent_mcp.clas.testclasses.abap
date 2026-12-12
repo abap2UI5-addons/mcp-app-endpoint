@@ -808,7 +808,8 @@ CLASS ltcl_fit IMPLEMENTATION.
       IF sy-index = 1.
         temp34 = lv_cell.
       ELSE.
-        temp34 = repeat( val = `n` occ = 300 ).
+        temp34 = repeat( val = `n`
+occ = 300 ).
       ENDIF.
       temp21 = |\{"NOTE":"{ temp34 }","QTY":{ sy-index }\}|.
       INSERT temp21 INTO TABLE lt_row.

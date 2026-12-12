@@ -318,9 +318,12 @@ CLASS /z2ui5/cl_agent_app_audit IMPLEMENTATION.
     ENDIF.
     lv_window = temp2.
     IF is_admin = abap_true AND all_users = abap_true.
-      temp3 = /z2ui5/cl_agent_audit=>read( outcome = lv_outcome max_rows = lv_window ).
+      temp3 = /z2ui5/cl_agent_audit=>read( outcome = lv_outcome
+max_rows = lv_window ).
     ELSE.
-      temp3 = /z2ui5/cl_agent_audit=>read( uname = sy-uname outcome = lv_outcome max_rows = lv_window ).
+      temp3 = /z2ui5/cl_agent_audit=>read( uname = sy-uname
+outcome = lv_outcome
+max_rows = lv_window ).
     ENDIF.
     lt_log = temp3.
     CLEAR t_entry.

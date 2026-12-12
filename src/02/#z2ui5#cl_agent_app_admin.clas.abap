@@ -739,7 +739,8 @@ CLASS /z2ui5/cl_agent_app_admin IMPLEMENTATION.
     ENDIF.
     CLEAR llm_key.
     IF lt_item IS NOT INITIAL.
-      temp11 = |, { concat_lines_of( table = lt_item sep = `, ` ) }|.
+      temp11 = |, { concat_lines_of( table = lt_item
+sep = `, ` ) }|.
     ELSE.
       CLEAR temp11.
     ENDIF.
@@ -892,7 +893,8 @@ CLASS /z2ui5/cl_agent_app_admin IMPLEMENTATION.
     enabled = /z2ui5/cl_agent_settings=>check_enabled( ).
     is_admin = /z2ui5/cl_agent_settings=>check_admin( ).
     IF /z2ui5/cl_agent_settings=>check_admin_defined( ) = abap_false.
-      temp16 = |No agent administrator is defined yet - nothing can be changed here. Run | && |{ settings_name( ) }=>admin_add( '{ sy-uname }' ) once in this system (README, "Installation").|.
+      temp16 = |No agent administrator is defined yet - nothing can be changed here. Run | &&
+|{ settings_name( ) }=>admin_add( '{ sy-uname }' ) once in this system (README, "Installation").|.
     ELSE.
       temp16 = |{ sy-uname } is no agent administrator - the settings are shown read-only.|.
     ENDIF.

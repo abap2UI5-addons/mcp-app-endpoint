@@ -134,9 +134,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         session       TYPE clike
       RETURNING
-        VALUE(result) TYPE REF TO /z2ui5/cl_agent_snapshot
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE REF TO /z2ui5/cl_agent_snapshot.
 
   PROTECTED SECTION.
 
@@ -214,28 +212,20 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     METHODS fail
       IMPORTING
-        text TYPE string
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        text TYPE string.
 
-    METHODS check_enabled
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+    METHODS check_enabled.
 
     METHODS rows_of
       IMPORTING
         val           TYPE clike
         default_value TYPE i
       RETURNING
-        VALUE(result) TYPE i
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE i.
 
     METHODS load
       IMPORTING
-        session TYPE clike
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        session TYPE clike.
 
     "! Takes the session for this act: two calls on one session (an MCP
     "! client calls tools in parallel) both ran the app's main( ) and both
@@ -243,9 +233,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
     "! The second finds changed_at moved and is refused before anything
     "! runs. Committed at once: abap2UI5 rolls back around main( ), which
     "! would take the claim and its row lock with it.
-    METHODS claim
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+    METHODS claim.
 
     "! Gives a claimed session back after a refused act - as it was.
     METHODS release.
@@ -265,9 +253,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         json          TYPE clike
         array         TYPE abap_bool DEFAULT abap_false
       RETURNING
-        VALUE(result) TYPE ty_t_input
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_t_input.
 
     TYPES:
       BEGIN OF ty_s_member,
@@ -293,9 +279,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         t_value       TYPE ty_t_input
       RETURNING
-        VALUE(result) TYPE string_table
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE string_table.
 
     "! masked: the value is masked in the audit log (is_protected( )) -
     "! a refusal does not repeat it, its text lands in the audit log too.
@@ -307,18 +291,14 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         label         TYPE string
         masked        TYPE abap_bool DEFAULT abap_false
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS find_action
       IMPORTING
         event         TYPE string
         has_row       TYPE abap_bool
       RETURNING
-        VALUE(result) TYPE /z2ui5/cl_agent_snapshot=>ty_s_action
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE /z2ui5/cl_agent_snapshot=>ty_s_action.
 
     "! The checked action once more, from the snapshot the values or the
     "! pick changed - refused when it is gone or no longer the event whose
@@ -329,9 +309,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         event         TYPE string
         refusal       TYPE string
       RETURNING
-        VALUE(result) TYPE /z2ui5/cl_agent_snapshot=>ty_s_action
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE /z2ui5/cl_agent_snapshot=>ty_s_action.
 
     METHODS event_args
       IMPORTING
@@ -340,9 +318,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         row_raw       TYPE string
         t_picked      TYPE ty_t_int OPTIONAL
       RETURNING
-        VALUE(result) TYPE /z2ui5/cl_agent_viewxml=>ty_t_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE /z2ui5/cl_agent_viewxml=>ty_t_val.
 
     "! The 0-based row of row_raw, checked against the table's rows; -1
     "! without a row.
@@ -352,9 +328,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         count         TYPE i
         row_raw       TYPE string
       RETURNING
-        VALUE(result) TYPE i
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE i.
 
     "! A selection dialog's confirm picks a row (see the implementation) -
     "! the selected rows, 0-based, in model order.
@@ -363,9 +337,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         is_action     TYPE /z2ui5/cl_agent_snapshot=>ty_s_action
         row_raw       TYPE string
       RETURNING
-        VALUE(result) TYPE ty_t_int
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_t_int.
 
     "! A pending value set - in its place when the path is pending already.
     METHODS pending_set
@@ -454,15 +426,11 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
     METHODS send
       IMPORTING
         is_action TYPE /z2ui5/cl_agent_snapshot=>ty_s_action
-        t_arg     TYPE /z2ui5/cl_agent_viewxml=>ty_t_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        t_arg     TYPE /z2ui5/cl_agent_viewxml=>ty_t_val.
 
     METHODS close_layer
       IMPORTING
-        slot TYPE string
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        slot TYPE string.
 
     "! Discard what the app left open in the LUW: abap2UI5 rolls back after
     "! main( ) only when main( ) returns and the app is not stateful - after
@@ -672,7 +640,9 @@ CLASS /z2ui5/cl_agent_session IMPLEMENTATION.
         ELSEIF filter IS NOT INITIAL.
           temp28 = |no app enabled for agents contains '{ /z2ui5/cl_agent_viewxml=>echo( filter ) }'|.
         ELSE.
-          temp28 = |no app is enabled for agents on this system - an app opts in by implementing | && |{ /z2ui5/cl_agent_settings=>if_agent_app_name( ) }, or an administrator allows it in | && |{ /z2ui5/cl_agent_settings=>get_admin_app( ) }|.
+          temp28 = |no app is enabled for agents on this system - an app opts in by implementing | &&
+|{ /z2ui5/cl_agent_settings=>if_agent_app_name( ) }, or an administrator allows it in | &&
+|{ /z2ui5/cl_agent_settings=>get_admin_app( ) }|.
         ENDIF.
         lv_hint = temp28.
         result-text = |\{"count":{ lines( lt_app ) },"apps":[{ concat_lines_of( table = lt_item
@@ -782,7 +752,8 @@ CLASS /z2ui5/cl_agent_session IMPLEMENTATION.
         result-session = ms_row-id.
     ENDTRY.
     IF values IS NOT INITIAL.
-      temp33 = |,"values":{ mask_values( t_value = lt_value app = lv_app ) }|.
+      temp33 = |,"values":{ mask_values( t_value = lt_value
+app = lv_app ) }|.
     ELSE.
       CLEAR temp33.
     ENDIF.
@@ -906,7 +877,8 @@ CLASS /z2ui5/cl_agent_session IMPLEMENTATION.
               INSERT ls_pending-path INTO TABLE lt_pending_paths.
             ENDLOOP.
             IF lt_pending_paths IS NOT INITIAL.
-              temp35 = |The pending values ({ list_of( lt_pending_paths ) }) are not part of the draft yet - | && |fire an allowed event first, or tell the user what to enter.|.
+              temp35 = |The pending values ({ list_of( lt_pending_paths ) }) are not part of the draft yet - | &&
+|fire an allowed event first, or tell the user what to enter.|.
             ELSE.
               temp35 = `Everything the agent entered is part of the draft.`.
             ENDIF.
@@ -1980,7 +1952,8 @@ sep = `,` ) }]|.
       temp81 = sy-subrc.
       IF NOT temp81 = 0. "#EC CI_SORTSEQ
         IF ls_table-t_editable IS NOT INITIAL.
-          temp82 = concat_lines_of( table = ls_table-t_editable sep = `, ` ).
+          temp82 = concat_lines_of( table = ls_table-t_editable
+sep = `, ` ).
         ELSE.
           temp82 = `none`.
         ENDIF.
@@ -2076,11 +2049,12 @@ sep = `,` ) }]|.
         DATA temp95 LIKE sy-tabix.
           DATA ls_val TYPE /z2ui5/cl_agent_snapshot=>ty_s_val.
           DATA temp96 TYPE string.
+          DATA temp97 TYPE string.
           DATA lv_choice LIKE temp96.
             DATA ls_param TYPE /z2ui5/cl_agent_session=>ty_s_pnode.
-              DATA temp97 TYPE /z2ui5/cl_agent_viewxml=>ty_s_val.
+              DATA temp98 TYPE /z2ui5/cl_agent_viewxml=>ty_s_val.
               DATA temp24 TYPE /z2ui5/cl_agent_viewxml=>ty_s_val.
-            DATA temp98 TYPE /z2ui5/cl_agent_session=>ty_t_int.
+            DATA temp99 TYPE /z2ui5/cl_agent_session=>ty_t_int.
             DATA ls_first TYPE /z2ui5/cl_agent_session=>ty_s_params.
     lt_desc = is_action-t_wire_arg.
     IF lines( t_given ) > lines( lt_desc ).
@@ -2170,10 +2144,12 @@ sep = `,` ) }]|.
         CONTINUE.
       ENDIF.
       IF lv_explicit = abap_true.
-        temp95 = sy-tabix.
-        READ TABLE is_action-t_choice WITH KEY table_line = /z2ui5/cl_agent_viewxml=>val_to_string( ls_explicit ) TRANSPORTING NO FIELDS.
-        temp94 = sy-subrc.
-        sy-tabix = temp95.
+        IF ls_desc-kind = `action` AND is_action-has_choices = abap_true.
+          temp95 = sy-tabix.
+          READ TABLE is_action-t_choice WITH KEY table_line = /z2ui5/cl_agent_viewxml=>val_to_string( ls_explicit ) TRANSPORTING NO FIELDS.
+          temp94 = sy-subrc.
+          sy-tabix = temp95.
+        ENDIF.
         IF ls_desc-kind = `action` AND is_action-has_choices = abap_true
             AND NOT temp94 = 0. "#EC CI_SORTSEQ
           fail( |argument { lv_index } of { is_action-event }: '{ /z2ui5/cl_agent_viewxml=>echo( /z2ui5/cl_agent_viewxml=>val_to_string( ls_explicit ) ) }' | &&
@@ -2212,6 +2188,12 @@ sep = `,` ) }]|.
           INSERT ls_val INTO TABLE result.
         WHEN `action`.
           CLEAR temp96.
+          READ TABLE is_action-t_choice INTO temp97 INDEX 1.
+          IF sy-subrc = 0.
+            temp96 = temp97.
+          ELSE.
+            temp96 = `OK`.
+          ENDIF.
           lv_choice = temp96.
           INSERT /z2ui5/cl_agent_viewxml=>val_string( lv_choice ) INTO TABLE result.
         WHEN OTHERS.
@@ -2221,10 +2203,10 @@ sep = `,` ) }]|.
                                             is_params = ls_params
                                             is_table  = ls_table ).
             IF ls_param-kind = 'v'.
-              CLEAR temp97.
-              temp97-kind = /z2ui5/cl_agent_viewxml=>cs_kind-null.
+              CLEAR temp98.
+              temp98-kind = /z2ui5/cl_agent_viewxml=>cs_kind-null.
               IF ls_param-val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined OR ls_param-val-kind IS INITIAL.
-                temp24 = temp97.
+                temp24 = temp98.
               ELSE.
                 temp24 = ls_param-val.
               ENDIF.
@@ -2233,12 +2215,12 @@ sep = `,` ) }]|.
             ENDIF.
           ENDIF.
           IF is_action-pick = abap_true AND t_picked IS INITIAL AND lv_count > 0.
-            CLEAR temp98.
-            INSERT 0 INTO TABLE temp98.
+            CLEAR temp99.
+            INSERT 0 INTO TABLE temp99.
             ls_first = row_event_params( is_action = is_action
                                                is_table  = ls_table
                                                has_rows  = abap_true
-                                               t_row     = temp98 ).
+                                               t_row     = temp99 ).
             IF ls_first-active = abap_true AND row_param_arg( is_desc   = ls_desc
                                                               is_params = ls_first
                                                               is_table  = ls_table )-kind <> '?'.
@@ -2292,17 +2274,17 @@ DATA lt_truthy TYPE temp2.
     DATA temp8 TYPE xsdboolean.
     DATA lv_row TYPE i.
     DATA lv_field LIKE ls_table-selection_field.
-        DATA temp100 LIKE LINE OF lt_truthy.
-        DATA lr_truthy LIKE REF TO temp100.
+        DATA temp101 LIKE LINE OF lt_truthy.
+        DATA lr_truthy LIKE REF TO temp101.
           DATA lv_other TYPE i.
-            DATA temp101 TYPE /z2ui5/cl_agent_snapshot=>ty_s_pending.
+            DATA temp102 TYPE /z2ui5/cl_agent_snapshot=>ty_s_pending.
       DATA ls_current TYPE /z2ui5/cl_agent_snapshot=>ty_s_val.
-        DATA temp102 TYPE /z2ui5/cl_agent_snapshot=>ty_s_pending.
+        DATA temp103 TYPE /z2ui5/cl_agent_snapshot=>ty_s_pending.
       DATA lv_line TYPE i.
     DATA lv_truthy LIKE LINE OF lt_truthy.
       DATA lv_selected TYPE i.
-      DATA temp103 TYPE /z2ui5/cl_agent_session=>ty_t_int.
-    DATA temp105 LIKE sy-subrc.
+      DATA temp104 TYPE /z2ui5/cl_agent_session=>ty_t_int.
+    DATA temp106 LIKE sy-subrc.
 
     " a selection dialog's confirm picks a row, as a click on it does in the
     " browser: the row's selectionField becomes true (and, selecting one row,
@@ -2336,11 +2318,11 @@ DATA lt_truthy TYPE temp2.
         LOOP AT lt_truthy REFERENCE INTO lr_truthy.
           lv_other = sy-tabix - 1.
           IF lv_other <> lv_row AND lr_truthy->* = abap_true.
-            CLEAR temp101.
-            temp101-model_key = ls_table-model_key.
-            temp101-path = |{ ls_table-path }/{ lv_other }/{ lv_field }|.
-            temp101-val = /z2ui5/cl_agent_viewxml=>val_boolean( abap_false ).
-            pending_set( temp101 ).
+            CLEAR temp102.
+            temp102-model_key = ls_table-model_key.
+            temp102-path = |{ ls_table-path }/{ lv_other }/{ lv_field }|.
+            temp102-val = /z2ui5/cl_agent_viewxml=>val_boolean( abap_false ).
+            pending_set( temp102 ).
             lr_truthy->* = abap_false.
           ENDIF.
         ENDLOOP.
@@ -2350,11 +2332,11 @@ DATA lt_truthy TYPE temp2.
                                                table_id  = ls_table-id
                                                row       = lv_row ).
       IF NOT ( ls_current-kind = /z2ui5/cl_agent_viewxml=>cs_kind-boolean AND ls_current-str = `true` ).
-        CLEAR temp102.
-        temp102-model_key = ls_table-model_key.
-        temp102-path = |{ ls_table-path }/{ lv_row }/{ lv_field }|.
-        temp102-val = /z2ui5/cl_agent_viewxml=>val_boolean( abap_true ).
-        pending_set( temp102 ).
+        CLEAR temp103.
+        temp103-model_key = ls_table-model_key.
+        temp103-path = |{ ls_table-path }/{ lv_row }/{ lv_field }|.
+        temp103-val = /z2ui5/cl_agent_viewxml=>val_boolean( abap_true ).
+        pending_set( temp103 ).
       ENDIF.
       lv_line = lv_row + 1.
       MODIFY lt_truthy FROM abap_true INDEX lv_line.
@@ -2367,13 +2349,15 @@ DATA lt_truthy TYPE temp2.
       ENDIF.
     ENDLOOP.
     IF lv_row >= 0 AND ( lv_single = abap_true OR lv_field IS INITIAL ).
-      CLEAR temp103.
-      INSERT lv_row INTO TABLE temp103.
-      result = temp103.
+      CLEAR temp104.
+      INSERT lv_row INTO TABLE temp104.
+      result = temp104.
     ENDIF.
-    READ TABLE result WITH KEY table_line = lv_row TRANSPORTING NO FIELDS.
-    temp105 = sy-subrc.
-    IF lv_row >= 0 AND lv_single = abap_false AND lv_field IS NOT INITIAL AND NOT temp105 = 0.
+    IF lv_row >= 0 AND lv_single = abap_false AND lv_field IS NOT INITIAL.
+      READ TABLE result WITH KEY table_line = lv_row TRANSPORTING NO FIELDS.
+      temp106 = sy-subrc.
+    ENDIF.
+    IF lv_row >= 0 AND lv_single = abap_false AND lv_field IS NOT INITIAL AND NOT temp106 = 0.
       INSERT lv_row INTO TABLE result.
     ENDIF.
     IF lv_single = abap_true AND result IS INITIAL.
@@ -2385,24 +2369,24 @@ DATA lt_truthy TYPE temp2.
   ENDMETHOD.
 
   METHOD row_event_params.
-      DATA temp106 TYPE ty_s_pnode.
-      DATA ls_selected LIKE temp106.
+      DATA temp107 TYPE ty_s_pnode.
+      DATA ls_selected LIKE temp107.
       DATA lv_first TYPE i.
-      DATA temp107 TYPE /z2ui5/cl_agent_session=>ty_s_param.
       DATA temp108 TYPE /z2ui5/cl_agent_session=>ty_s_param.
       DATA temp109 TYPE /z2ui5/cl_agent_session=>ty_s_param.
+      DATA temp110 TYPE /z2ui5/cl_agent_session=>ty_s_param.
     DATA lv_row TYPE i.
     DATA lv_trigger LIKE is_action-trigger.
-        DATA temp110 TYPE /z2ui5/cl_agent_session=>ty_t_param.
-        DATA temp111 LIKE LINE OF temp110.
-        DATA temp112 TYPE /z2ui5/cl_agent_session=>ty_t_param.
-        DATA temp113 LIKE LINE OF temp112.
-        DATA temp114 TYPE /z2ui5/cl_agent_session=>ty_t_param.
-        DATA temp115 LIKE LINE OF temp114.
-        DATA temp116 TYPE /z2ui5/cl_agent_session=>ty_t_param.
-        DATA temp117 LIKE LINE OF temp116.
-      DATA temp118 TYPE /z2ui5/cl_agent_session=>ty_t_param.
-      DATA temp119 LIKE LINE OF temp118.
+        DATA temp111 TYPE /z2ui5/cl_agent_session=>ty_t_param.
+        DATA temp112 LIKE LINE OF temp111.
+        DATA temp113 TYPE /z2ui5/cl_agent_session=>ty_t_param.
+        DATA temp114 LIKE LINE OF temp113.
+        DATA temp115 TYPE /z2ui5/cl_agent_session=>ty_t_param.
+        DATA temp116 LIKE LINE OF temp115.
+        DATA temp117 TYPE /z2ui5/cl_agent_session=>ty_t_param.
+        DATA temp118 LIKE LINE OF temp117.
+      DATA temp119 TYPE /z2ui5/cl_agent_session=>ty_t_param.
+      DATA temp120 LIKE LINE OF temp119.
     DATA temp9 TYPE xsdboolean.
 
     " the event parameters a row event hands its ${$parameters>/...}
@@ -2418,35 +2402,35 @@ DATA lt_truthy TYPE temp2.
     ENDIF.
     IF is_action-pick = abap_true.
       result-active = abap_true.
-      CLEAR temp106.
-      temp106-kind = 'v'.
-      CLEAR temp106-val.
-      temp106-val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-null.
-      ls_selected = temp106.
+      CLEAR temp107.
+      temp107-kind = 'v'.
+      CLEAR temp107-val.
+      temp107-val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-null.
+      ls_selected = temp107.
       READ TABLE t_row INTO lv_first INDEX 1.
       IF sy-subrc = 0.
         CLEAR ls_selected.
         ls_selected-kind = 'i'.
         ls_selected-row = lv_first.
       ENDIF.
-      CLEAR temp107.
-      temp107-name = `selectedItem`.
-      temp107-node = ls_selected.
-      INSERT temp107 INTO TABLE result-t_param.
       CLEAR temp108.
-      temp108-name = `selectedItems`.
-      CLEAR temp108-node.
-      temp108-node-kind = 'a'.
-      temp108-node-elem = 'i'.
-      temp108-node-t_row = t_row.
+      temp108-name = `selectedItem`.
+      temp108-node = ls_selected.
       INSERT temp108 INTO TABLE result-t_param.
       CLEAR temp109.
-      temp109-name = `selectedContexts`.
+      temp109-name = `selectedItems`.
       CLEAR temp109-node.
       temp109-node-kind = 'a'.
-      temp109-node-elem = 'c'.
+      temp109-node-elem = 'i'.
       temp109-node-t_row = t_row.
       INSERT temp109 INTO TABLE result-t_param.
+      CLEAR temp110.
+      temp110-name = `selectedContexts`.
+      CLEAR temp110-node.
+      temp110-node-kind = 'a'.
+      temp110-node-elem = 'c'.
+      temp110-node-t_row = t_row.
+      INSERT temp110 INTO TABLE result-t_param.
       RETURN.
     ENDIF.
     READ TABLE t_row INTO lv_row INDEX 1.
@@ -2457,50 +2441,50 @@ DATA lt_truthy TYPE temp2.
     IF is_action-doc = is_table-doc AND is_action-node = is_table-node.
       IF is_table-kind = `m` AND ( lv_trigger = `itemPress` OR lv_trigger = `selectionChange`
                                    OR lv_trigger = `delete` OR lv_trigger = `beforeOpenContextMenu` ).
-        CLEAR temp110.
-        temp111-name = `listItem`.
-        CLEAR temp111-node.
-        temp111-node-kind = 'i'.
-        temp111-node-row = lv_row.
-        INSERT temp111 INTO TABLE temp110.
-        result-t_param = temp110.
+        CLEAR temp111.
+        temp112-name = `listItem`.
+        CLEAR temp112-node.
+        temp112-node-kind = 'i'.
+        temp112-node-row = lv_row.
+        INSERT temp112 INTO TABLE temp111.
+        result-t_param = temp111.
       ELSEIF is_table-kind = `ui` AND lv_trigger = `rowSelectionChange`.
-        CLEAR temp112.
-        temp113-name = `rowIndex`.
-        temp113-node = pnode_value( /z2ui5/cl_agent_viewxml=>val_number( |{ lv_row }| ) ).
-        INSERT temp113 INTO TABLE temp112.
-        temp113-name = `rowContext`.
-        CLEAR temp113-node.
-        temp113-node-kind = 'c'.
-        temp113-node-row = lv_row.
-        INSERT temp113 INTO TABLE temp112.
-        result-t_param = temp112.
+        CLEAR temp113.
+        temp114-name = `rowIndex`.
+        temp114-node = pnode_value( /z2ui5/cl_agent_viewxml=>val_number( |{ lv_row }| ) ).
+        INSERT temp114 INTO TABLE temp113.
+        temp114-name = `rowContext`.
+        CLEAR temp114-node.
+        temp114-node-kind = 'c'.
+        temp114-node-row = lv_row.
+        INSERT temp114 INTO TABLE temp113.
+        result-t_param = temp113.
       ELSEIF is_table-kind = `ui` AND lv_trigger = `cellClick`.
-        CLEAR temp114.
-        temp115-name = `rowIndex`.
-        temp115-node = pnode_value( /z2ui5/cl_agent_viewxml=>val_number( |{ lv_row }| ) ).
-        INSERT temp115 INTO TABLE temp114.
-        temp115-name = `rowBindingContext`.
-        CLEAR temp115-node.
-        temp115-node-kind = 'c'.
-        temp115-node-row = lv_row.
-        INSERT temp115 INTO TABLE temp114.
-        result-t_param = temp114.
+        CLEAR temp115.
+        temp116-name = `rowIndex`.
+        temp116-node = pnode_value( /z2ui5/cl_agent_viewxml=>val_number( |{ lv_row }| ) ).
+        INSERT temp116 INTO TABLE temp115.
+        temp116-name = `rowBindingContext`.
+        CLEAR temp116-node.
+        temp116-node-kind = 'c'.
+        temp116-node-row = lv_row.
+        INSERT temp116 INTO TABLE temp115.
+        result-t_param = temp115.
       ELSEIF is_table-kind = `ui` AND lv_trigger = `beforeOpenContextMenu`.
-        CLEAR temp116.
-        temp117-name = `rowIndex`.
-        temp117-node = pnode_value( /z2ui5/cl_agent_viewxml=>val_number( |{ lv_row }| ) ).
-        INSERT temp117 INTO TABLE temp116.
-        result-t_param = temp116.
+        CLEAR temp117.
+        temp118-name = `rowIndex`.
+        temp118-node = pnode_value( /z2ui5/cl_agent_viewxml=>val_number( |{ lv_row }| ) ).
+        INSERT temp118 INTO TABLE temp117.
+        result-t_param = temp117.
       ENDIF.
     ELSEIF is_table-kind = `ui` AND is_action-row_template = `rowActionTemplate`.
-      CLEAR temp118.
-      temp119-name = `row`.
-      CLEAR temp119-node.
-      temp119-node-kind = 'i'.
-      temp119-node-row = lv_row.
-      INSERT temp119 INTO TABLE temp118.
-      result-t_param = temp118.
+      CLEAR temp119.
+      temp120-name = `row`.
+      CLEAR temp120-node.
+      temp120-node-kind = 'i'.
+      temp120-node-row = lv_row.
+      INSERT temp120 INTO TABLE temp119.
+      result-t_param = temp119.
     ENDIF.
     temp9 = boolc( result-t_param IS NOT INITIAL ).
     result-active = temp9.
@@ -2539,18 +2523,18 @@ DATA lt_truthy TYPE temp2.
     " unknown, as is a parameter this client does not model
     TYPES temp3 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
 DATA lt_seg TYPE temp3.
-    DATA temp120 TYPE ty_s_pnode.
-    DATA ls_node LIKE temp120.
+    DATA temp121 TYPE ty_s_pnode.
+    DATA ls_node LIKE temp121.
     DATA lv_seg LIKE LINE OF lt_seg.
-        DATA temp121 TYPE /z2ui5/cl_agent_session=>ty_s_val.
+        DATA temp122 TYPE /z2ui5/cl_agent_session=>ty_s_val.
           DATA ls_param TYPE /z2ui5/cl_agent_session=>ty_s_param.
-          DATA temp122 TYPE /z2ui5/cl_agent_session=>ty_s_val.
           DATA temp123 TYPE /z2ui5/cl_agent_session=>ty_s_val.
+          DATA temp124 TYPE /z2ui5/cl_agent_session=>ty_s_val.
     SPLIT path AT `/` INTO TABLE lt_seg.
     DELETE lt_seg WHERE table_line IS INITIAL.
-    CLEAR temp120.
-    temp120-kind = 'o'.
-    ls_node = temp120.
+    CLEAR temp121.
+    temp121-kind = 'o'.
+    ls_node = temp121.
     LOOP AT lt_seg INTO lv_seg.
       IF ls_node-kind = 'v' AND ( ls_node-val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-null
                                   OR ls_node-val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined ).
@@ -2566,9 +2550,9 @@ DATA lt_seg TYPE temp3.
         RETURN.
       ENDIF.
       IF lv_seg CA `[]`.
-        CLEAR temp121.
-        temp121-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined.
-        result = pnode_value( temp121 ).
+        CLEAR temp122.
+        temp122-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined.
+        result = pnode_value( temp122 ).
         RETURN.
       ENDIF.
       CASE ls_node-kind.
@@ -2588,9 +2572,9 @@ DATA lt_seg TYPE temp3.
           ls_node = ls_param-node.
         WHEN OTHERS.
           " a number or a string has no key
-          CLEAR temp122.
-          temp122-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined.
-          result = pnode_value( temp122 ).
+          CLEAR temp123.
+          temp123-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined.
+          result = pnode_value( temp123 ).
           RETURN.
       ENDCASE.
     ENDLOOP.
@@ -2601,10 +2585,10 @@ DATA lt_seg TYPE temp3.
         IF ls_node-t_row IS NOT INITIAL.
           result-kind = '?'.
         ELSE.
-          CLEAR temp123.
-          temp123-kind = /z2ui5/cl_agent_viewxml=>cs_kind-array.
-          temp123-json = `[]`.
-          result = pnode_value( temp123 ).
+          CLEAR temp124.
+          temp124-kind = /z2ui5/cl_agent_viewxml=>cs_kind-array.
+          temp124-json = `[]`.
+          result = pnode_value( temp124 ).
         ENDIF.
       WHEN OTHERS.
         result = ls_node.
@@ -2621,7 +2605,7 @@ DATA lt_seg TYPE temp3.
 DATA lt_seg TYPE temp4.
     DATA lv_seg LIKE LINE OF lt_seg.
           DATA ls_param TYPE /z2ui5/cl_agent_session=>ty_s_param.
-          DATA temp124 TYPE /z2ui5/cl_agent_session=>ty_s_val.
+          DATA temp125 TYPE /z2ui5/cl_agent_session=>ty_s_val.
     SPLIT path AT `/` INTO TABLE lt_seg.
     DELETE lt_seg WHERE table_line IS INITIAL.
     CLEAR result.
@@ -2647,9 +2631,9 @@ DATA lt_seg TYPE temp4.
           result = pnode_elem( is_node = result
                                seg     = lv_seg ).
         WHEN OTHERS.
-          CLEAR temp124.
-          temp124-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined.
-          result = pnode_value( temp124 ).
+          CLEAR temp125.
+          temp125-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined.
+          result = pnode_value( temp125 ).
       ENDCASE.
     ENDLOOP.
 
@@ -2681,8 +2665,8 @@ DATA lt_seg TYPE temp4.
       DATA lv_max TYPE i.
       DATA lv_start LIKE lv_max.
       DATA lv_tern LIKE abap_false.
-      DATA temp125 TYPE ty_s_val.
-      DATA ls_lit LIKE temp125.
+      DATA temp126 TYPE ty_s_val.
+      DATA ls_lit LIKE temp126.
       DATA lv_end TYPE i.
         DATA ls_cond TYPE /z2ui5/cl_agent_session=>ty_s_pnode.
     DATA lv_rest TYPE string.
@@ -2698,8 +2682,8 @@ DATA lt_seg TYPE temp4.
           DATA ls_prop TYPE /z2ui5/cl_agent_snapshot=>ty_s_val.
         DATA lv_digit_from LIKE lv_pos.
         DATA lv_digits TYPE string.
-        DATA temp126 TYPE i.
-        DATA lv_cell LIKE temp126.
+        DATA temp127 TYPE i.
+        DATA lv_cell LIKE temp127.
         DATA lv_prop TYPE string.
         DATA lv_node TYPE i.
           DATA lv_cell_line TYPE /z2ui5/cl_agent_session=>ty_s_pnode-cell.
@@ -2740,8 +2724,8 @@ DATA lt_seg TYPE temp4.
                               pos = lv_after ).
       lv_start = lv_max.
       lv_tern = abap_false.
-      CLEAR temp125.
-      ls_lit = temp125.
+      CLEAR temp126.
+      ls_lit = temp126.
       lv_end = 0.
       WHILE lv_start >= lv_after AND lv_tern = abap_false.
         lv_end = lv_start + 1.
@@ -2897,8 +2881,8 @@ DATA lt_seg TYPE temp4.
         IF strlen( lv_digits ) > 9.
           RETURN.
         ENDIF.
-        temp126 = lv_digits.
-        lv_cell = temp126.
+        temp127 = lv_digits.
+        lv_cell = temp127.
         IF lv_cell >= lines( is_table-t_cellnode ).
           RETURN.
         ENDIF.
@@ -3069,7 +3053,7 @@ DATA lt_seg TYPE temp4.
 
     DATA lv_line TYPE i.
     DATA lv_elem_row TYPE i.
-      DATA temp127 TYPE /z2ui5/cl_agent_session=>ty_s_val.
+      DATA temp128 TYPE /z2ui5/cl_agent_session=>ty_s_val.
     lv_line = 0.
     IF seg CO `0123456789` AND strlen( seg ) <= 9.
       lv_line = seg.
@@ -3084,9 +3068,9 @@ DATA lt_seg TYPE temp4.
       result-kind = is_node-elem.
       result-row = lv_elem_row.
     ELSE.
-      CLEAR temp127.
-      temp127-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined.
-      result = pnode_value( temp127 ).
+      CLEAR temp128.
+      temp128-kind = /z2ui5/cl_agent_viewxml=>cs_kind-undefined.
+      result = pnode_value( temp128 ).
     ENDIF.
 
   ENDMETHOD.
@@ -3105,7 +3089,7 @@ DATA lt_seg TYPE temp4.
   ENDMETHOD.
 
   METHOD sim_text.
-        DATA temp128 TYPE string.
+        DATA temp129 TYPE string.
 
     " an event argument as the text the simulator sends (click( ) t_arg): a
     " boolean as abap_bool, as the core turns the browser's true / false
@@ -3113,11 +3097,11 @@ DATA lt_seg TYPE temp4.
     CASE val-kind.
       WHEN /z2ui5/cl_agent_viewxml=>cs_kind-boolean.
         IF val-str = `true`.
-          temp128 = `X`.
+          temp129 = `X`.
         ELSE.
-          CLEAR temp128.
+          CLEAR temp129.
         ENDIF.
-        result = temp128.
+        result = temp129.
       WHEN /z2ui5/cl_agent_viewxml=>cs_kind-string OR /z2ui5/cl_agent_viewxml=>cs_kind-number.
         result = val-str.
       WHEN /z2ui5/cl_agent_viewxml=>cs_kind-object OR /z2ui5/cl_agent_viewxml=>cs_kind-array.
@@ -3138,21 +3122,21 @@ DATA lt_seg TYPE temp4.
     " them (core/Lib.js buildDeltaFromPaths): a table cell as a row delta,
     " anything else - a boolean, an array, a structure that holds a table -
     " as the whole top-level attribute
-    DATA temp129 TYPE string.
-    DATA lv_model_key LIKE temp129.
+    DATA temp130 TYPE string.
+    DATA lv_model_key LIKE temp130.
         DATA ls_pending LIKE LINE OF mt_pending.
         DATA lx_value TYPE REF TO cx_root.
     DATA ls_arg LIKE LINE OF t_arg.
         DATA lx TYPE REF TO cx_root.
     DATA lt_layer TYPE /z2ui5/cl_frontend_sim=>ty_t_layer.
     DATA ls_keep LIKE LINE OF lt_keep.
-      DATA temp130 LIKE sy-subrc.
+      DATA temp131 LIKE sy-subrc.
     IF is_action-model_key IS INITIAL.
-      temp129 = /z2ui5/cl_agent_snapshot=>cs_model-main.
+      temp130 = /z2ui5/cl_agent_snapshot=>cs_model-main.
     ELSE.
-      temp129 = is_action-model_key.
+      temp130 = is_action-model_key.
     ENDIF.
-    lv_model_key = temp129.
+    lv_model_key = temp130.
     TRY.
         LOOP AT mt_pending INTO ls_pending.
           IF ls_pending-model_key <> lv_model_key.
@@ -3192,8 +3176,8 @@ DATA lt_seg TYPE temp4.
     CLEAR mt_pending.
     LOOP AT lt_keep INTO ls_keep.
       READ TABLE lt_layer WITH KEY layer = ls_keep-model_key TRANSPORTING NO FIELDS.
-      temp130 = sy-subrc.
-      IF temp130 = 0. "#EC CI_SORTSEQ
+      temp131 = sy-subrc.
+      IF temp131 = 0. "#EC CI_SORTSEQ
         INSERT ls_keep INTO TABLE mt_pending.
       ENDIF.
     ENDLOOP.
@@ -3233,13 +3217,13 @@ DATA lt_seg TYPE temp4.
       DATA ls_field LIKE LINE OF mo_snap->mt_field.
     DATA ls_arg LIKE LINE OF t_arg.
       DATA lv_index LIKE sy-tabix.
-      DATA temp131 TYPE /z2ui5/cl_agent_viewxml=>ty_s_arg.
       DATA temp132 TYPE /z2ui5/cl_agent_viewxml=>ty_s_arg.
-      DATA ls_desc LIKE temp131.
+      DATA temp133 TYPE /z2ui5/cl_agent_viewxml=>ty_s_arg.
+      DATA ls_desc LIKE temp132.
             DATA lv_field_found LIKE abap_false.
-            DATA temp133 TYPE /z2ui5/cl_agent_snapshot=>ty_s_table.
-            DATA ls_table LIKE temp133.
-      DATA temp134 TYPE string.
+            DATA temp134 TYPE /z2ui5/cl_agent_snapshot=>ty_s_table.
+            DATA ls_table LIKE temp134.
+      DATA temp135 TYPE string.
 
     IF t_arg IS INITIAL.
       " args that were no array of values
@@ -3262,12 +3246,12 @@ DATA lt_seg TYPE temp4.
 
     LOOP AT t_arg INTO ls_arg.
       lv_index = sy-tabix.
-      CLEAR temp131.
-      READ TABLE is_action-t_wire_arg INTO temp132 INDEX lv_index.
+      CLEAR temp132.
+      READ TABLE is_action-t_wire_arg INTO temp133 INDEX lv_index.
       IF sy-subrc = 0.
-        temp131 = temp132.
+        temp132 = temp133.
       ENDIF.
-      ls_desc = temp131.
+      ls_desc = temp132.
       IF is_action IS INITIAL OR ls_desc IS INITIAL.
         lv_masked = abap_true.
       ELSE.
@@ -3288,8 +3272,8 @@ DATA lt_seg TYPE temp4.
             ENDIF.
           WHEN `row`.
             " a field of the row: by the column, as a cell of the table
-            CLEAR temp133.
-            ls_table = temp133.
+            CLEAR temp134.
+            ls_table = temp134.
             READ TABLE mo_snap->mt_table INTO ls_table WITH KEY id = is_action-table. "#EC CI_SORTSEQ
             lv_masked = /z2ui5/cl_agent_settings=>check_sensitive( app  = mo_snap->mv_app
                                                                   path = |{ ls_table-path }/0/{ ls_desc-path }|
@@ -3306,11 +3290,11 @@ DATA lt_seg TYPE temp4.
         ENDIF.
       ENDIF.
       IF lv_masked = abap_true.
-        temp134 = /z2ui5/cl_agent_viewxml=>json_string( /z2ui5/cl_agent_audit=>c_mask ).
+        temp135 = /z2ui5/cl_agent_viewxml=>json_string( /z2ui5/cl_agent_audit=>c_mask ).
       ELSE.
-        temp134 = /z2ui5/cl_agent_viewxml=>val_to_json( ls_arg-val ).
+        temp135 = /z2ui5/cl_agent_viewxml=>val_to_json( ls_arg-val ).
       ENDIF.
-      INSERT temp134 INTO TABLE lt_part.
+      INSERT temp135 INTO TABLE lt_part.
     ENDLOOP.
     result = |[{ concat_lines_of( table = lt_part
                                   sep   = `,` ) }]|.
@@ -3325,8 +3309,8 @@ DATA lt_seg TYPE temp4.
     " the arguments as JSON, a value masked when the app or the settings
     " mark its field sensitive, or when it is typed into a password input
     DATA ls_value LIKE LINE OF t_value.
-        DATA temp135 TYPE string.
-      DATA temp136 TYPE string.
+        DATA temp136 TYPE string.
+      DATA temp137 TYPE string.
       DATA temp25 LIKE LINE OF lt_part.
     LOOP AT t_value INTO ls_value.
       IF mo_snap IS BOUND.
@@ -3334,20 +3318,20 @@ DATA lt_seg TYPE temp4.
       ELSE.
         " no screen to resolve the key against: judged by the key alone
         IF mo_sim IS BOUND.
-          temp135 = mo_sim->get_app( ).
+          temp136 = mo_sim->get_app( ).
         ELSE.
-          temp135 = app.
+          temp136 = app.
         ENDIF.
-        lv_masked = /z2ui5/cl_agent_snapshot=>key_sensitive( app = temp135
+        lv_masked = /z2ui5/cl_agent_snapshot=>key_sensitive( app = temp136
                                                             key = ls_value-key ).
       ENDIF.
       IF lv_masked = abap_true.
-        temp136 = /z2ui5/cl_agent_viewxml=>json_string( /z2ui5/cl_agent_audit=>c_mask ).
+        temp137 = /z2ui5/cl_agent_viewxml=>json_string( /z2ui5/cl_agent_audit=>c_mask ).
       ELSE.
-        temp136 = /z2ui5/cl_agent_viewxml=>val_to_json( ls_value-val ).
+        temp137 = /z2ui5/cl_agent_viewxml=>val_to_json( ls_value-val ).
       ENDIF.
       temp25 = |{ /z2ui5/cl_agent_viewxml=>json_string( ls_value-key ) }:| &&
-|{ temp136 }|.
+|{ temp137 }|.
       INSERT temp25 INTO TABLE lt_part.
     ENDLOOP.
     result = |\{{ concat_lines_of( table = lt_part

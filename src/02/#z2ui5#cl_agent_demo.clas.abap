@@ -469,7 +469,8 @@ CLASS /z2ui5/cl_agent_demo IMPLEMENTATION.
         IF tags IS INITIAL.
           temp6 = `none`.
         ELSE.
-          temp6 = concat_lines_of( table = tags sep = `,` ).
+          temp6 = concat_lines_of( table = tags
+sep = `,` ).
         ENDIF.
         IF hotel = abap_true.
           temp1 = `yes`.

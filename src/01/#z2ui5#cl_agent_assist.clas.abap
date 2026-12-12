@@ -142,9 +142,7 @@ CLASS /z2ui5/cl_agent_assist DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         session       TYPE clike
       RETURNING
-        VALUE(result) TYPE string
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE string.
 
     "! The JSON schema of an answer.
     CLASS-METHODS get_schema
@@ -782,7 +780,8 @@ CLASS /z2ui5/cl_agent_assist IMPLEMENTATION.
 
     IF lv_fire = abap_false.
       IF is_proposal-needs_human = abap_true.
-        temp38 = |Filled { lines( is_proposal-t_value ) } field(s). Press "{ is_proposal-label }" on the screen yourself - | && |the app asks for a person there, so the copilot never presses it.|.
+        temp38 = |Filled { lines( is_proposal-t_value ) } field(s). Press "{ is_proposal-label }" on the screen yourself - | &&
+|the app asks for a person there, so the copilot never presses it.|.
       ELSE.
         temp38 = |Filled { lines( is_proposal-t_value ) } field(s) - they are on the screen when you close the copilot.|.
       ENDIF.
@@ -799,7 +798,8 @@ CLASS /z2ui5/cl_agent_assist IMPLEMENTATION.
         " the snapshot is the session's own JSON
     ENDTRY.
     IF lt_text IS NOT INITIAL.
-      temp39 = | The app says: { concat_lines_of( table = lt_text sep = ` / ` ) }|.
+      temp39 = | The app says: { concat_lines_of( table = lt_text
+sep = ` / ` ) }|.
     ELSE.
       CLEAR temp39.
     ENDIF.
@@ -982,11 +982,16 @@ ASSIGN COMPONENT temp43 OF STRUCTURE <current> TO <next>.
     IF strlen( lv_date ) <> 8 OR lv_date CN `0123456789`.
       RAISE EXCEPTION TYPE /z2ui5/cx_ui5_util_error EXPORTING val = |{ path }: '{ value }' is no date (YYYY-MM-DD)|.
     ENDIF.
-    temp44 = substring( val = lv_date len = 4 ).
+    temp44 = substring( val = lv_date
+len = 4 ).
     lv_year = temp44.
-    temp45 = substring( val = lv_date off = 4 len = 2 ).
+    temp45 = substring( val = lv_date
+off = 4
+len = 2 ).
     lv_month = temp45.
-    temp46 = substring( val = lv_date off = 6 len = 2 ).
+    temp46 = substring( val = lv_date
+off = 6
+len = 2 ).
     lv_day = temp46.
     lv_last = 31.
     CASE lv_month.

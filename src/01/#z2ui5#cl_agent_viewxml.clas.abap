@@ -480,9 +480,7 @@ CLASS /z2ui5/cl_agent_viewxml DEFINITION PUBLIC FINAL CREATE PUBLIC.
         a             TYPE ty_s_val
         b             TYPE ty_s_val
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS peek
       RETURNING
@@ -495,33 +493,23 @@ CLASS /z2ui5/cl_agent_viewxml DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     METHODS parse_ternary
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS parse_binary
       IMPORTING
         level         TYPE i
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS parse_postfix
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS parse_primary
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
-    METHODS fail
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+    METHODS fail.
 
 ENDCLASS.
 
@@ -1479,7 +1467,8 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
       key_quoted_value( EXPORTING body   = lv_b
                                   key    = `type`
                         IMPORTING result = result-type ).
-      temp9 = boolc( key_position( body = lv_b key = `formatter` ) >= 0 ).
+      temp9 = boolc( key_position( body = lv_b
+key = `formatter` ) >= 0 ).
       result-formatter = temp9.
       RETURN.
     ENDIF.
@@ -1776,7 +1765,8 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
     ENDIF.
     lv_int = temp42.
     IF lv_dot >= 0.
-      temp43 = substring( val = lv_num off = lv_dot + 1 ).
+      temp43 = substring( val = lv_num
+off = lv_dot + 1 ).
     ELSE.
       CLEAR temp43.
     ENDIF.
@@ -2257,7 +2247,8 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
 
     IF a-kind <> b-kind.
       " an initial kind is undefined as well
-      temp14 = boolc( ( a-kind = cs_kind-undefined OR a-kind IS INITIAL ) AND ( b-kind = cs_kind-undefined OR b-kind IS INITIAL ) ).
+      temp14 = boolc( ( a-kind = cs_kind-undefined OR a-kind IS INITIAL )
+AND ( b-kind = cs_kind-undefined OR b-kind IS INITIAL ) ).
       result = temp14.
       RETURN.
     ENDIF.
@@ -2341,13 +2332,15 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
         result = val_boolean( val_strict_equal( a = a
                                                 b = b ) ).
       WHEN `!==`.
-        temp20 = boolc( val_strict_equal( a = a b = b ) = abap_false ).
+        temp20 = boolc( val_strict_equal( a = a
+b = b ) = abap_false ).
         result = val_boolean( temp20 ).
       WHEN `==`.
         result = val_boolean( val_loose_equal( a = a
                                                b = b ) ).
       WHEN `!=`.
-        temp21 = boolc( val_loose_equal( a = a b = b ) = abap_false ).
+        temp21 = boolc( val_loose_equal( a = a
+b = b ) = abap_false ).
         result = val_boolean( temp21 ).
       WHEN `<` OR `>` OR `<=` OR `>=`.
         IF a-kind = cs_kind-string AND b-kind = cs_kind-string.
@@ -2786,8 +2779,10 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
     result = parse_binary( level + 1 ).
     DO.
       ls_peek = peek( ).
-      READ TABLE lt_ops WITH KEY table_line = ls_peek-value TRANSPORTING NO FIELDS.
-      temp83 = sy-subrc.
+      IF NOT ( ls_peek-type <> `op` ).
+        READ TABLE lt_ops WITH KEY table_line = ls_peek-value TRANSPORTING NO FIELDS.
+        temp83 = sy-subrc.
+      ENDIF.
       IF ls_peek-type <> `op` OR NOT temp83 = 0. "#EC CI_SORTSEQ
         EXIT.
       ENDIF.
