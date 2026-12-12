@@ -138,6 +138,7 @@ CLASS z2ui5_cl_agent_assist DEFINITION PUBLIC FINAL CREATE PUBLIC.
     "! What the model sees of the screen: the snapshot JSON, masked.
     "! Deprecated - nothing calls it, ask( ) builds the context itself; it
     "! is removed before 1.0.
+    "! Raises z2ui5_cx_ui5_util_error: no such session of the user, or its screen cannot be read
     CLASS-METHODS get_context
       IMPORTING
         session       TYPE clike

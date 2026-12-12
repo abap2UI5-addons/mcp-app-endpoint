@@ -16,6 +16,10 @@ and by its lint targets, not yet on a system in production use, and its API -
 `z2ui5_if_agent_app`, the MCP tool arguments, the snapshot extension
 `policy`, the settings - may still change before 1.0 (README, "Status").
 
+### Below 7.55: no CX_NO_CHECK exception in a RAISING clause
+
+- `z2ui5_cl_agent_session`, `z2ui5_cl_agent_viewxml` and `z2ui5_cl_agent_assist` no longer declare `z2ui5_cx_ui5_util_error`, a CX_NO_CHECK, in RAISING - releases below 7.55 refuse it and the classes did not activate; the ABAP Doc names it instead.
+
 ### The notices of the work of others
 
 - `LICENSES-THIRD-PARTY.txt`: the copyright notice and the MIT licence of
