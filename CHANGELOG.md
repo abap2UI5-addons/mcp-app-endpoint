@@ -34,6 +34,14 @@ and by its lint targets, not yet on a system in production use, and its API -
   as before); a caller passes `IMPORTING result = ...`. abaplint's
   `mix_returning` keeps it so.
 
+### 7.50: no RAISING of z2ui5_cx_ui5_util_error
+
+- `z2ui5_cx_ui5_util_error` inherits from CX_NO_CHECK, and a RAISING clause
+  takes a CX_NO_CHECK class only from 7.55 on - the 23 method definitions in
+  `z2ui5_cl_agent_assist`, `z2ui5_cl_agent_session` and
+  `z2ui5_cl_agent_viewxml` that declared it do not activate on 7.50. They
+  declare nothing now; the exception is raised and caught as before.
+
 ### An OpenAI-compatible provider
 
 - `z2ui5_cl_agent_llm_openai`: an OpenAI-compatible Chat Completions
