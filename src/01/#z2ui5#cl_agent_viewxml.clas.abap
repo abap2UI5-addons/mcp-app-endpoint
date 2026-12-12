@@ -480,9 +480,7 @@ CLASS /z2ui5/cl_agent_viewxml DEFINITION PUBLIC FINAL CREATE PUBLIC.
         a             TYPE ty_s_val
         b             TYPE ty_s_val
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS peek
       RETURNING
@@ -495,33 +493,23 @@ CLASS /z2ui5/cl_agent_viewxml DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     METHODS parse_ternary
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS parse_binary
       IMPORTING
         level         TYPE i
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS parse_postfix
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
     METHODS parse_primary
       RETURNING
-        VALUE(result) TYPE ty_s_val
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+        VALUE(result) TYPE ty_s_val.
 
-    METHODS fail
-      RAISING
-        /z2ui5/cx_ui5_util_error.
+    METHODS fail.
 
 ENDCLASS.
 
