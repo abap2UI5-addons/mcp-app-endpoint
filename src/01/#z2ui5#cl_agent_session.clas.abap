@@ -130,6 +130,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     "! The analysed screen of a session (no roundtrip) - the snapshot and
     "! its index: which field is a password input, the model values.
+    "! Raises z2ui5_cx_ui5_util_error: no such session of the user, or its screen cannot be read
     METHODS get_snapshot
       IMPORTING
         session       TYPE clike
@@ -210,12 +211,15 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
     DATA mo_snap TYPE REF TO /z2ui5/cl_agent_snapshot.
     DATA mv_max_rows TYPE i.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS fail
       IMPORTING
         text TYPE string.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS check_enabled.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS rows_of
       IMPORTING
         val           TYPE clike
@@ -223,6 +227,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE i.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS load
       IMPORTING
         session TYPE clike.
@@ -233,6 +238,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
     "! The second finds changed_at moved and is refused before anything
     "! runs. Committed at once: abap2UI5 rolls back around main( ), which
     "! would take the claim and its row lock with it.
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS claim.
 
     "! Gives a claimed session back after a refused act - as it was.
@@ -248,6 +254,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE string_table.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS parse_input
       IMPORTING
         json          TYPE clike
@@ -275,6 +282,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE ty_s_val.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS apply_values
       IMPORTING
         t_value       TYPE ty_t_input
@@ -283,6 +291,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     "! masked: the value is masked in the audit log (is_protected( )) -
     "! a refusal does not repeat it, its text lands in the audit log too.
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS coerce
       IMPORTING
         val           TYPE ty_s_val
@@ -293,6 +302,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE ty_s_val.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS find_action
       IMPORTING
         event         TYPE string
@@ -303,6 +313,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
     "! The checked action once more, from the snapshot the values or the
     "! pick changed - refused when it is gone or no longer the event whose
     "! policy was checked.
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS action_again
       IMPORTING
         id            TYPE string
@@ -311,6 +322,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
       RETURNING
         VALUE(result) TYPE /z2ui5/cl_agent_snapshot=>ty_s_action.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS event_args
       IMPORTING
         is_action     TYPE /z2ui5/cl_agent_snapshot=>ty_s_action
@@ -322,6 +334,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     "! The 0-based row of row_raw, checked against the table's rows; -1
     "! without a row.
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS row_index
       IMPORTING
         table_id      TYPE string
@@ -332,6 +345,7 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
 
     "! A selection dialog's confirm picks a row (see the implementation) -
     "! the selected rows, 0-based, in model order.
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS apply_pick
       IMPORTING
         is_action     TYPE /z2ui5/cl_agent_snapshot=>ty_s_action
@@ -423,11 +437,13 @@ CLASS /z2ui5/cl_agent_session DEFINITION PUBLIC FINAL CREATE PUBLIC.
         found         TYPE abap_bool
         VALUE(result) TYPE ty_s_val.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS send
       IMPORTING
         is_action TYPE /z2ui5/cl_agent_snapshot=>ty_s_action
         t_arg     TYPE /z2ui5/cl_agent_viewxml=>ty_t_val.
 
+    "! Raises z2ui5_cx_ui5_util_error: the act is refused, its text says why
     METHODS close_layer
       IMPORTING
         slot TYPE string.
