@@ -1,6 +1,6 @@
 "! Generative UI, the demo: a week of flights (an internal table filled in
 "! code - no DDIC), a sentence ("the flights as a table grouped by carrier,
-"! the free seats as a progress bar") and a button. z2ui5_cl_agent_genui
+"! with the price and the occupied seats") and a button. z2ui5_cl_agent_genui
 "! asks the language model for a UI tree over exactly this table, validates
 "! it and builds the view; the popup shows it, the report below says what
 "! was checked or why it was rejected. The generated view may fire
