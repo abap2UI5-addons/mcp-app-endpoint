@@ -43,8 +43,10 @@ CLASS z2ui5_cl_agent_audit DEFINITION PUBLIC FINAL CREATE PUBLIC.
       IMPORTING
         is_entry TYPE ty_s_entry.
 
-    "! The entries of one user (all users for an administrator), newest
-    "! first, at most max_rows.
+    "! The entries of one user, or of all users without uname, newest
+    "! first, at most max_rows. It checks no authority: the caller passes
+    "! uname unless the user is an agent administrator
+    "! (z2ui5_cl_agent_app_audit).
     "! @parameter outcome | ok / error - the outcome filter, in the database (empty: all)
     CLASS-METHODS read
       IMPORTING
