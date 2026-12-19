@@ -27,7 +27,8 @@ CLASS z2ui5_cl_agent_mcp DEFINITION PUBLIC FINAL CREATE PUBLIC.
   PUBLIC SECTION.
 
     CONSTANTS c_server_name TYPE string VALUE `abap2ui5-agent`.
-    CONSTANTS c_server_version TYPE string VALUE `1.0.0`.
+    "! The version serverInfo answers - the addon's own (z2ui5_if_agent_app=&gt;version).
+    CONSTANTS c_server_version TYPE string VALUE z2ui5_if_agent_app=>version.
     "! Characters of one tool answer - an MCP client refuses a result over
     "! about 25,000 tokens and the agent sees nothing.
     CONSTANTS c_answer_budget TYPE i VALUE 60000.
