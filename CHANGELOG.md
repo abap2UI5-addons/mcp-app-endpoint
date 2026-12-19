@@ -32,7 +32,7 @@ and by its lint targets, not yet on a system in production use, and its API -
 ### The notices of the work of others
 
 - `LICENSES-THIRD-PARTY.txt`: the copyright notice and the MIT licence of
-  [ajson](https://github.com/sbcgua/ajson), whose classes are in `src/00/01`
+  [ajson](https://github.com/sbcgua/ajson), whose classes are in `src/00`
   under this addon's names. The MIT licence asks for both in every copy; the
   file is in `main` and in the generated branches.
 
