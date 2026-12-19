@@ -371,7 +371,7 @@ CLASS z2ui5_cl_agent_settings IMPLEMENTATION.
     result = gt_setting.
     " the API key never leaves this class but through get_llm_key( )
     LOOP AT result REFERENCE INTO DATA(lr_setting) WHERE kind = cs_kind-llm AND item = cs_llm-key. "#EC CI_SORTSEQ
-      lr_setting->value = `***`.
+      lr_setting->value = z2ui5_cl_agent_audit=>c_mask.
     ENDLOOP.
 
   ENDMETHOD.
