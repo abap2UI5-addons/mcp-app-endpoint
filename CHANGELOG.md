@@ -23,6 +23,7 @@ and by its lint targets, not yet on a system in production use, and its API -
 ### Small fixes
 
 - The settings app refuses an audit log cleanup outside 1 to `z2ui5_cl_agent_audit=>c_max_days` days with a message - `cleanup( )` deletes nothing there, and the app said "0 entries deleted"; its step input has that maximum too.
+- A copilot proposal refused at the click because the copilot itself was switched off names both settings (`copilot` or `copilot_act`) - it named only `copilot_act`, which may still be on.
 
 ### Below 7.55: no CX_NO_CHECK exception in a RAISING clause
 
