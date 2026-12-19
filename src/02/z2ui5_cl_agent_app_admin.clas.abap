@@ -413,6 +413,7 @@ CLASS z2ui5_cl_agent_app_admin IMPLEMENTATION.
             )->tag( `StepInput`
                 )->a( n = `value` v = client->_bind( cleanup_days )
                 )->a( n = `min`   v = `1`
+                )->a( n = `max`   v = |{ z2ui5_cl_agent_audit=>c_max_days }|
             )->tag( `Button`
                 )->a( n = `text`  v = `Delete`
                 )->a( n = `press` v = client->_event( `CLEANUP` ) ).
@@ -537,6 +538,13 @@ CLASS z2ui5_cl_agent_app_admin IMPLEMENTATION.
 
       WHEN `CLEANUP`.
         IF check_change( ) = abap_false.
+          RETURN.
+        ENDIF.
+        " cleanup( ) deletes nothing outside this range - said, not answered
+        " with "0 entries deleted"
+        IF cleanup_days < 1 OR cleanup_days > z2ui5_cl_agent_audit=>c_max_days.
+          client->message_box_display( text = |Enter between 1 and { z2ui5_cl_agent_audit=>c_max_days } days|
+                                       type = `error` ).
           RETURN.
         ENDIF.
         DATA(lv_count) = z2ui5_cl_agent_audit=>cleanup( cleanup_days ).
