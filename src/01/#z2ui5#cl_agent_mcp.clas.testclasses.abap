@@ -462,6 +462,8 @@ CLASS ltcl_mcp IMPLEMENTATION.
                                         act = lo_json->get_string( `/result/protocolVersion` ) ).
     cl_abap_unit_assert=>assert_equals( exp = /z2ui5/cl_agent_mcp=>c_server_name
                                         act = lo_json->get_string( `/result/serverInfo/name` ) ).
+    cl_abap_unit_assert=>assert_equals( exp = /z2ui5/if_agent_app=>version
+                                        act = lo_json->get_string( `/result/serverInfo/version` ) ).
     cl_abap_unit_assert=>assert_equals( exp = /z2ui5/if_agent_ajs_types=>node_type-object
                                         act = lo_json->get_node_type( `/result/capabilities/tools` ) ).
     cl_abap_unit_assert=>assert_char_cp( exp = `*The endpoint is enabled.*`

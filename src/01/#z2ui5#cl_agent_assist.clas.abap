@@ -749,7 +749,7 @@ CLASS /z2ui5/cl_agent_assist IMPLEMENTATION.
     " before the copilot (or its actions) was switched off does not run after
     IF /z2ui5/cl_agent_settings=>check_llm( /z2ui5/cl_agent_settings=>cs_llm-copilot ) = abap_false
         OR /z2ui5/cl_agent_settings=>check_llm( /z2ui5/cl_agent_settings=>cs_llm-copilot_act ) = abap_false.
-      result-error = `the copilot may not act on this system (setting copilot_act) - nothing was changed`.
+      result-error = `the copilot may not act on this system (setting copilot or copilot_act) - nothing was changed`.
       result-session = session.
       RETURN.
     ENDIF.

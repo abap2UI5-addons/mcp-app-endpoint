@@ -4,7 +4,7 @@
 "! in the browser, a trip plan with tags (a multichoice) and a structure
 "! that holds a table of stops, two value helps - a SelectDialog for the
 "! destination (one row is picked) and a TableSelectDialog for the tags
-"! (several rows) - and three events of each policy: ADD and PLAN are
+"! (several rows) - and events of all three policies: ADD and PLAN are
 "! allowed, SUBMIT needs a human (confirm), DELETE_ALL is forbidden for
 "! agents. The IBAN is sensitive - the audit log masks it.
 "!
