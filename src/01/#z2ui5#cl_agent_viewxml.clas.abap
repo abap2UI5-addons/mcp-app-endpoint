@@ -530,13 +530,13 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
   ENDMETHOD.
 
   METHOD is_ws.
-    DATA temp1 TYPE xsdboolean.
+    DATA temp21 TYPE xsdboolean.
 
     IF val IS INITIAL.
       RETURN.
     ENDIF.
-    temp1 = boolc( val CA ws( ) ).
-    result = temp1.
+    temp21 = boolc( val CA ws( ) ).
+    result = temp21.
 
   ENDMETHOD.
 
@@ -724,9 +724,9 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
         DATA lv_hex TYPE string.
               DATA lv_index TYPE i.
                 DATA lv_digit TYPE i.
-              DATA temp2 TYPE xsdboolean.
+              DATA temp22 TYPE xsdboolean.
         DATA lv_dec TYPE string.
-              DATA temp3 TYPE xsdboolean.
+              DATA temp23 TYPE xsdboolean.
     temp18 = val.
     lv_src = temp18.
     lv_len = strlen( lv_src ).
@@ -776,8 +776,8 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
                 lv_index = lv_index + 1.
               ENDWHILE.
               lv_char = char_of_code( lv_code ).
-              temp2 = boolc( lv_char IS NOT INITIAL ).
-              lv_ok = temp2.
+              temp22 = boolc( lv_char IS NOT INITIAL ).
+              lv_ok = temp22.
             CATCH cx_root.
               lv_ok = abap_false.
           ENDTRY.
@@ -789,8 +789,8 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
           TRY.
               lv_code = lv_dec.
               lv_char = char_of_code( lv_code ).
-              temp3 = boolc( lv_char IS NOT INITIAL ).
-              lv_ok = temp3.
+              temp23 = boolc( lv_char IS NOT INITIAL ).
+              lv_ok = temp23.
             CATCH cx_root.
               lv_ok = abap_false.
           ENDTRY.
@@ -1159,14 +1159,14 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
 
   METHOD is_aggregation.
     DATA lv_first TYPE /z2ui5/cl_agent_viewxml=>ty_s_node-local.
-    DATA temp4 TYPE xsdboolean.
+    DATA temp24 TYPE xsdboolean.
 
     IF node-local IS INITIAL.
       RETURN.
     ENDIF.
     lv_first = node-local(1).
-    temp4 = boolc( lv_first CA `abcdefghijklmnopqrstuvwxyz` ).
-    result = temp4.
+    temp24 = boolc( lv_first CA `abcdefghijklmnopqrstuvwxyz` ).
+    result = temp24.
 
   ENDMETHOD.
 
@@ -1186,13 +1186,13 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
 
     DATA lv_name TYPE string.
     DATA ls_attr TYPE /z2ui5/cl_agent_viewxml=>ty_s_attr.
-    DATA temp5 TYPE xsdboolean.
+    DATA temp25 TYPE xsdboolean.
 
     CLEAR result.
     lv_name = name.
     READ TABLE node-t_attr INTO ls_attr WITH KEY name = lv_name. "#EC CI_SORTSEQ
-    temp5 = boolc( sy-subrc = 0 ).
-    found = temp5.
+    temp25 = boolc( sy-subrc = 0 ).
+    found = temp25.
     IF found = abap_true.
       result = ls_attr-value.
     ENDIF.
@@ -1299,7 +1299,7 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
 
   METHOD check_model_name.
     DATA lv_first TYPE string.
-    DATA temp6 TYPE xsdboolean.
+    DATA temp26 TYPE xsdboolean.
 
     " [A-Za-z_][\w.-]*
     IF val IS INITIAL.
@@ -1309,8 +1309,8 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
     IF lv_first CN c_alpha.
       RETURN.
     ENDIF.
-    temp6 = boolc( val CO c_name_chars ).
-    result = temp6.
+    temp26 = boolc( val CO c_name_chars ).
+    result = temp26.
 
   ENDMETHOD.
 
@@ -1396,11 +1396,11 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
     DATA lv_rest LIKE lv_b.
     DATA lv_gt TYPE i.
     DATA lv_simple LIKE abap_true.
-      DATA temp7 TYPE xsdboolean.
+      DATA temp27 TYPE xsdboolean.
     DATA lv_path TYPE string.
       DATA lv_model_key TYPE string.
-      DATA temp8 TYPE xsdboolean.
-      DATA temp9 TYPE xsdboolean.
+      DATA temp28 TYPE xsdboolean.
+      DATA temp29 TYPE xsdboolean.
     lv_b = trim( body ).
     IF strlen( lv_b ) > 0 AND lv_b(1) = `=`.
       result-is_expr = abap_true.
@@ -1433,8 +1433,8 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
       result-is_path = abap_true.
       result-path = lv_rest.
       result-model = lv_model.
-      temp7 = boolc( lv_rest(1) <> `/` ).
-      result-relative = temp7.
+      temp27 = boolc( lv_rest(1) <> `/` ).
+      result-relative = temp27.
       RETURN.
     ENDIF.
 
@@ -1468,14 +1468,14 @@ CLASS /z2ui5/cl_agent_viewxml IMPLEMENTATION.
       IF lv_found = abap_true AND lv_model_key IS NOT INITIAL.
         result-model = lv_model_key.
       ENDIF.
-      temp8 = boolc( result-path IS INITIAL OR result-path(1) <> `/` ).
-      result-relative = temp8.
+      temp28 = boolc( result-path IS INITIAL OR result-path(1) <> `/` ).
+      result-relative = temp28.
       key_quoted_value( EXPORTING body   = lv_b
                                   key    = `type`
                         IMPORTING result = result-type ).
-      temp9 = boolc( key_position( body = lv_b
+      temp29 = boolc( key_position( body = lv_b
 key = `formatter` ) >= 0 ).
-      result-formatter = temp9.
+      result-formatter = temp29.
       RETURN.
     ENDIF.
 
@@ -1740,7 +1740,7 @@ key = `formatter` ) >= 0 ).
     DATA lv_int LIKE temp42.
     DATA temp43 TYPE string.
     DATA lv_frac LIKE temp43.
-      DATA temp10 TYPE xsdboolean.
+      DATA temp30 TYPE xsdboolean.
     DATA lv_len TYPE i.
       DATA lv_last TYPE i.
       DATA lv_body TYPE string.
@@ -1786,8 +1786,8 @@ off = lv_dot + 1 ).
 
     IF lv_s = `true` OR lv_s = `false`.
       result-static = abap_true.
-      temp10 = boolc( lv_s = `true` ).
-      result-val = val_boolean( temp10 ).
+      temp30 = boolc( lv_s = `true` ).
+      result-val = val_boolean( temp30 ).
       RETURN.
     ENDIF.
 
@@ -2085,20 +2085,20 @@ off = lv_dot + 1 ).
   ENDMETHOD.
 
   METHOD val_truthy.
-        DATA temp11 TYPE xsdboolean.
-        DATA temp12 TYPE xsdboolean.
-        DATA temp13 TYPE xsdboolean.
+        DATA temp31 TYPE xsdboolean.
+        DATA temp32 TYPE xsdboolean.
+        DATA temp33 TYPE xsdboolean.
 
     CASE val-kind.
       WHEN cs_kind-boolean.
-        temp11 = boolc( val-str = `true` ).
-        result = temp11.
+        temp31 = boolc( val-str = `true` ).
+        result = temp31.
       WHEN cs_kind-number.
-        temp12 = boolc( val-nan = abap_false AND val-num <> 0 ).
-        result = temp12.
+        temp32 = boolc( val-nan = abap_false AND val-num <> 0 ).
+        result = temp32.
       WHEN cs_kind-string.
-        temp13 = boolc( val-str IS NOT INITIAL ).
-        result = temp13.
+        temp33 = boolc( val-str IS NOT INITIAL ).
+        result = temp33.
       WHEN cs_kind-object OR cs_kind-array.
         result = abap_true.
       WHEN OTHERS.
@@ -2247,24 +2247,24 @@ off = lv_dot + 1 ).
   ENDMETHOD.
 
   METHOD val_strict_equal.
-      DATA temp14 TYPE xsdboolean.
-        DATA temp15 TYPE xsdboolean.
-        DATA temp16 TYPE xsdboolean.
+      DATA temp34 TYPE xsdboolean.
+        DATA temp35 TYPE xsdboolean.
+        DATA temp36 TYPE xsdboolean.
 
     IF a-kind <> b-kind.
       " an initial kind is undefined as well
-      temp14 = boolc( ( a-kind = cs_kind-undefined OR a-kind IS INITIAL )
+      temp34 = boolc( ( a-kind = cs_kind-undefined OR a-kind IS INITIAL )
 AND ( b-kind = cs_kind-undefined OR b-kind IS INITIAL ) ).
-      result = temp14.
+      result = temp34.
       RETURN.
     ENDIF.
     CASE a-kind.
       WHEN cs_kind-number.
-        temp15 = boolc( a-nan = abap_false AND b-nan = abap_false AND a-num = b-num ).
-        result = temp15.
+        temp35 = boolc( a-nan = abap_false AND b-nan = abap_false AND a-num = b-num ).
+        result = temp35.
       WHEN cs_kind-string OR cs_kind-boolean.
-        temp16 = boolc( a-str = b-str ).
-        result = temp16.
+        temp36 = boolc( a-str = b-str ).
+        result = temp36.
       WHEN cs_kind-object OR cs_kind-array.
         result = abap_false.
       WHEN OTHERS.
@@ -2276,17 +2276,17 @@ AND ( b-kind = cs_kind-undefined OR b-kind IS INITIAL ) ).
   METHOD val_loose_equal.
 
     DATA lv_a_nullish TYPE abap_bool.
-    DATA temp17 TYPE xsdboolean.
+    DATA temp37 TYPE xsdboolean.
     DATA lv_b_nullish TYPE abap_bool.
-    DATA temp18 TYPE xsdboolean.
-      DATA temp19 TYPE xsdboolean.
-    temp17 = boolc( a-kind = cs_kind-null OR a-kind = cs_kind-undefined OR a-kind IS INITIAL ).
-    lv_a_nullish = temp17.
-    temp18 = boolc( b-kind = cs_kind-null OR b-kind = cs_kind-undefined OR b-kind IS INITIAL ).
-    lv_b_nullish = temp18.
+    DATA temp38 TYPE xsdboolean.
+      DATA temp39 TYPE xsdboolean.
+    temp37 = boolc( a-kind = cs_kind-null OR a-kind = cs_kind-undefined OR a-kind IS INITIAL ).
+    lv_a_nullish = temp37.
+    temp38 = boolc( b-kind = cs_kind-null OR b-kind = cs_kind-undefined OR b-kind IS INITIAL ).
+    lv_b_nullish = temp38.
     IF lv_a_nullish = abap_true OR lv_b_nullish = abap_true.
-      temp19 = boolc( lv_a_nullish = abap_true AND lv_b_nullish = abap_true ).
-      result = temp19.
+      temp39 = boolc( lv_a_nullish = abap_true AND lv_b_nullish = abap_true ).
+      result = temp39.
       RETURN.
     ENDIF.
     IF a-kind = b-kind.
@@ -2306,18 +2306,18 @@ AND ( b-kind = cs_kind-undefined OR b-kind IS INITIAL ) ).
   METHOD apply_op.
         DATA temp55 TYPE /z2ui5/cl_agent_viewxml=>ty_s_val.
         DATA temp56 TYPE /z2ui5/cl_agent_viewxml=>ty_s_val.
-        DATA temp20 TYPE xsdboolean.
-        DATA temp21 TYPE xsdboolean.
-              DATA temp22 TYPE xsdboolean.
-              DATA temp23 TYPE xsdboolean.
-              DATA temp24 TYPE xsdboolean.
-              DATA temp25 TYPE xsdboolean.
+        DATA temp40 TYPE xsdboolean.
+        DATA temp41 TYPE xsdboolean.
+              DATA temp42 TYPE xsdboolean.
+              DATA temp43 TYPE xsdboolean.
+              DATA temp44 TYPE xsdboolean.
+              DATA temp45 TYPE xsdboolean.
         DATA ls_na TYPE /z2ui5/cl_agent_viewxml=>ty_s_val.
         DATA ls_nb TYPE /z2ui5/cl_agent_viewxml=>ty_s_val.
-            DATA temp26 TYPE xsdboolean.
-            DATA temp27 TYPE xsdboolean.
-            DATA temp28 TYPE xsdboolean.
-            DATA temp29 TYPE xsdboolean.
+            DATA temp46 TYPE xsdboolean.
+            DATA temp47 TYPE xsdboolean.
+            DATA temp48 TYPE xsdboolean.
+            DATA temp49 TYPE xsdboolean.
 
     CASE op.
       WHEN `||`.
@@ -2338,31 +2338,31 @@ AND ( b-kind = cs_kind-undefined OR b-kind IS INITIAL ) ).
         result = val_boolean( val_strict_equal( a = a
                                                 b = b ) ).
       WHEN `!==`.
-        temp20 = boolc( val_strict_equal( a = a
+        temp40 = boolc( val_strict_equal( a = a
 b = b ) = abap_false ).
-        result = val_boolean( temp20 ).
+        result = val_boolean( temp40 ).
       WHEN `==`.
         result = val_boolean( val_loose_equal( a = a
                                                b = b ) ).
       WHEN `!=`.
-        temp21 = boolc( val_loose_equal( a = a
+        temp41 = boolc( val_loose_equal( a = a
 b = b ) = abap_false ).
-        result = val_boolean( temp21 ).
+        result = val_boolean( temp41 ).
       WHEN `<` OR `>` OR `<=` OR `>=`.
         IF a-kind = cs_kind-string AND b-kind = cs_kind-string.
           CASE op.
             WHEN `<`.
-              temp22 = boolc( a-str < b-str ).
-              result = val_boolean( temp22 ).
+              temp42 = boolc( a-str < b-str ).
+              result = val_boolean( temp42 ).
             WHEN `>`.
-              temp23 = boolc( a-str > b-str ).
-              result = val_boolean( temp23 ).
+              temp43 = boolc( a-str > b-str ).
+              result = val_boolean( temp43 ).
             WHEN `<=`.
-              temp24 = boolc( a-str <= b-str ).
-              result = val_boolean( temp24 ).
+              temp44 = boolc( a-str <= b-str ).
+              result = val_boolean( temp44 ).
             WHEN OTHERS.
-              temp25 = boolc( a-str >= b-str ).
-              result = val_boolean( temp25 ).
+              temp45 = boolc( a-str >= b-str ).
+              result = val_boolean( temp45 ).
           ENDCASE.
           RETURN.
         ENDIF.
@@ -2374,17 +2374,17 @@ b = b ) = abap_false ).
         ENDIF.
         CASE op.
           WHEN `<`.
-            temp26 = boolc( ls_na-num < ls_nb-num ).
-            result = val_boolean( temp26 ).
+            temp46 = boolc( ls_na-num < ls_nb-num ).
+            result = val_boolean( temp46 ).
           WHEN `>`.
-            temp27 = boolc( ls_na-num > ls_nb-num ).
-            result = val_boolean( temp27 ).
+            temp47 = boolc( ls_na-num > ls_nb-num ).
+            result = val_boolean( temp47 ).
           WHEN `<=`.
-            temp28 = boolc( ls_na-num <= ls_nb-num ).
-            result = val_boolean( temp28 ).
+            temp48 = boolc( ls_na-num <= ls_nb-num ).
+            result = val_boolean( temp48 ).
           WHEN OTHERS.
-            temp29 = boolc( ls_na-num >= ls_nb-num ).
-            result = val_boolean( temp29 ).
+            temp49 = boolc( ls_na-num >= ls_nb-num ).
+            result = val_boolean( temp49 ).
         ENDCASE.
       WHEN `+`.
         IF a-kind = cs_kind-string OR b-kind = cs_kind-string
@@ -2676,12 +2676,12 @@ b = b ) = abap_false ).
   ENDMETHOD.
 
   METHOD take.
-    DATA temp30 TYPE xsdboolean.
+    DATA temp50 TYPE xsdboolean.
 
     CLEAR result.
     result = peek( ).
-    temp30 = boolc( result-type IS NOT INITIAL ).
-    found = temp30.
+    temp50 = boolc( result-type IS NOT INITIAL ).
+    found = temp50.
     IF found = abap_true.
       mv_pos = mv_pos + 1.
     ENDIF.
@@ -2841,7 +2841,7 @@ b = b ) = abap_false ).
     DATA ls_token TYPE /z2ui5/cl_agent_viewxml=>ty_s_token.
         DATA ls_ref TYPE /z2ui5/cl_agent_viewxml=>ty_s_ref_val.
             DATA ls_close TYPE /z2ui5/cl_agent_viewxml=>ty_s_token.
-            DATA temp31 TYPE xsdboolean.
+            DATA temp51 TYPE xsdboolean.
             DATA ls_num TYPE /z2ui5/cl_agent_viewxml=>ty_s_val.
     take( IMPORTING found  = lv_found
                     result = ls_token ).
@@ -2884,8 +2884,8 @@ b = b ) = abap_false ).
               fail( ).
             ENDIF.
           WHEN `!`.
-            temp31 = boolc( val_truthy( parse_postfix( ) ) = abap_false ).
-            result = val_boolean( temp31 ).
+            temp51 = boolc( val_truthy( parse_postfix( ) ) = abap_false ).
+            result = val_boolean( temp51 ).
           WHEN `-`.
             ls_num = val_to_number( parse_postfix( ) ).
             IF ls_num-nan = abap_true.

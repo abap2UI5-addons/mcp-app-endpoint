@@ -819,7 +819,7 @@ app = lv_app ) }|.
     DATA lv_values_audit TYPE string.
     DATA lv_args_audit TYPE string.
             DATA lx_resume TYPE REF TO cx_root.
-          DATA temp1 TYPE xsdboolean.
+          DATA temp4 TYPE xsdboolean.
             DATA temp34 TYPE string_table.
             DATA lt_pending_paths LIKE temp34.
             DATA ls_pending LIKE LINE OF mt_pending.
@@ -869,9 +869,9 @@ app = lv_app ) }|.
 
         " validate everything before anything changes
         IF lv_event IS NOT INITIAL.
-          temp1 = boolc( lv_row IS NOT INITIAL ).
+          temp4 = boolc( lv_row IS NOT INITIAL ).
           ls_action = find_action( event   = lv_event
-                                   has_row = temp1 ).
+                                   has_row = temp4 ).
           " masked against THIS screen, as the values
           IF args IS NOT INITIAL.
             lv_args_audit = mask_args( t_arg     = lt_arg
@@ -1167,22 +1167,22 @@ app = lv_app ) }|.
     DATA lt_open TYPE string_table.
     DATA lt_pending_db TYPE ty_t_pending_db.
     DATA lv_fits TYPE abap_bool.
-    DATA temp2 TYPE xsdboolean.
+    DATA temp5 TYPE xsdboolean.
     DATA lv_found LIKE abap_false.
-      DATA temp3 TYPE xsdboolean.
+      DATA temp6 TYPE xsdboolean.
         DATA lv_current TYPE /z2ui5/t_16-id.
 TYPES BEGIN OF temp40.
 TYPES id TYPE /z2ui5/t_16-id.
 TYPES app TYPE /z2ui5/t_16-app.
 TYPES END OF temp40.
-      TYPES temp1 TYPE STANDARD TABLE OF temp40 WITH DEFAULT KEY.
-DATA lt_session TYPE temp1.
+      TYPES temp2 TYPE STANDARD TABLE OF temp40 WITH DEFAULT KEY.
+DATA lt_session TYPE temp2.
       DATA ls_session LIKE LINE OF lt_session.
         DATA temp41 LIKE LINE OF lt_open.
       DATA temp42 TYPE string.
     DATA lv_limit TYPE timestampl.
-          DATA temp4 TYPE REF TO /z2ui5/cl_agent_ajs.
-          DATA temp5 TYPE REF TO /z2ui5/cl_agent_ajs.
+          DATA temp1 TYPE REF TO /z2ui5/cl_agent_ajs.
+          DATA temp3 TYPE REF TO /z2ui5/cl_agent_ajs.
         DATA lx TYPE REF TO cx_root.
     DATA ls_db LIKE LINE OF lt_pending_db.
       DATA temp43 TYPE ty_s_val.
@@ -1195,13 +1195,13 @@ DATA lt_session TYPE temp1.
     lv_id = condense( session ).
     " an id longer than the column is unknown - cut to it, an id with
     " anything appended would continue the session of its prefix
-    temp2 = boolc( lv_id = condense( session ) ).
-    lv_fits = temp2.
+    temp5 = boolc( lv_id = condense( session ) ).
+    lv_fits = temp5.
     lv_found = abap_false.
     IF lv_fits = abap_true.
       SELECT SINGLE * FROM /z2ui5/t_16 INTO ms_row WHERE id = lv_id AND uname = sy-uname.
-      temp3 = boolc( sy-subrc = 0 ).
-      lv_found = temp3.
+      temp6 = boolc( sy-subrc = 0 ).
+      lv_found = temp6.
     ENDIF.
     IF lv_found = abap_false.
       IF lv_fits = abap_true.
@@ -1234,12 +1234,12 @@ DATA lt_session TYPE temp1.
 
     TRY.
         IF ms_row-custom IS NOT INITIAL.
-          temp4 = /z2ui5/cl_agent_ajs=>parse( ms_row-custom ).
-          temp4->to_abap( IMPORTING ev_container = mt_custom ).
+          temp1 = /z2ui5/cl_agent_ajs=>parse( ms_row-custom ).
+          temp1->to_abap( IMPORTING ev_container = mt_custom ).
         ENDIF.
         IF ms_row-pending IS NOT INITIAL.
-          temp5 = /z2ui5/cl_agent_ajs=>parse( ms_row-pending ).
-          temp5->to_abap( IMPORTING ev_container = lt_pending_db ).
+          temp3 = /z2ui5/cl_agent_ajs=>parse( ms_row-pending ).
+          temp3->to_abap( IMPORTING ev_container = lt_pending_db ).
         ENDIF.
       CATCH cx_root INTO lx.
         fail( |session '{ lv_id }' is damaged ({ lx->get_text( ) }) - app_start { ms_row-app_start } again| ).
@@ -1730,7 +1730,7 @@ sep = `|` ) }\} (table { ls_table-id })|.
   ENDMETHOD.
 
   METHOD coerce.
-        DATA temp4 TYPE xsdboolean.
+        DATA temp7 TYPE xsdboolean.
       DATA temp68 TYPE string_table.
       DATA lt_key LIKE temp68.
           DATA temp69 TYPE REF TO /z2ui5/if_agent_ajs.
@@ -1746,8 +1746,8 @@ sep = `|` ) }\} (table { ls_table-id })|.
       IF val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-boolean.
         result = val.
       ELSEIF val-kind = /z2ui5/cl_agent_viewxml=>cs_kind-string AND ( val-str = `true` OR val-str = `false` ).
-        temp4 = boolc( val-str = `true` ).
-        result = /z2ui5/cl_agent_viewxml=>val_boolean( temp4 ).
+        temp7 = boolc( val-str = `true` ).
+        result = /z2ui5/cl_agent_viewxml=>val_boolean( temp7 ).
       ELSE.
         fail( |{ label } is a boolean - pass true or false, not { echo_value( text      = val_json_quoted( val )
                                                                               masked    = masked ) }| ).
@@ -2051,7 +2051,7 @@ sep = `, ` ).
     DATA lv_count TYPE i.
         DATA temp86 TYPE /z2ui5/cl_agent_session=>ty_t_int.
       DATA ls_probe TYPE /z2ui5/cl_agent_session=>ty_s_params.
-      DATA temp5 TYPE xsdboolean.
+      DATA temp8 TYPE xsdboolean.
         DATA ls_desc LIKE LINE OF lt_desc.
           DATA temp88 TYPE /z2ui5/cl_agent_session=>ty_s_val.
           DATA temp89 TYPE /z2ui5/cl_agent_session=>ty_s_input.
@@ -2060,7 +2060,7 @@ sep = `, ` ).
       DATA temp92 TYPE /z2ui5/cl_agent_session=>ty_s_val.
       DATA temp93 TYPE /z2ui5/cl_agent_session=>ty_s_input.
       DATA lv_explicit TYPE abap_bool.
-      DATA temp6 TYPE xsdboolean.
+      DATA temp9 TYPE xsdboolean.
         DATA temp94 LIKE sy-subrc.
         DATA temp95 LIKE sy-tabix.
           DATA ls_val TYPE /z2ui5/cl_agent_snapshot=>ty_s_val.
@@ -2095,10 +2095,10 @@ sep = `, ` ).
         INSERT 0 INTO TABLE temp86.
         lt_probe = temp86.
       ENDIF.
-      temp5 = boolc( is_action-pick = abap_true OR lv_count > 0 ).
+      temp8 = boolc( is_action-pick = abap_true OR lv_count > 0 ).
       ls_probe = row_event_params( is_action = is_action
                                          is_table  = ls_table
-                                         has_rows  = temp5
+                                         has_rows  = temp8
                                          t_row     = lt_probe ).
       IF row_raw IS INITIAL.
         LOOP AT lt_desc INTO ls_desc.
@@ -2150,8 +2150,8 @@ sep = `, ` ).
         temp92 = temp93-val.
       ENDIF.
       ls_explicit = temp92.
-      temp6 = boolc( ls_explicit-kind IS NOT INITIAL AND ls_explicit-kind <> /z2ui5/cl_agent_viewxml=>cs_kind-null ).
-      lv_explicit = temp6.
+      temp9 = boolc( ls_explicit-kind IS NOT INITIAL AND ls_explicit-kind <> /z2ui5/cl_agent_viewxml=>cs_kind-null ).
+      lv_explicit = temp9.
       IF ls_desc-static = abap_true.
         IF lv_explicit = abap_true AND /z2ui5/cl_agent_viewxml=>val_to_json( ls_explicit ) <> /z2ui5/cl_agent_viewxml=>val_to_json( ls_desc-val ).
           fail( |argument { lv_index } of { is_action-event } is static ({ /z2ui5/cl_agent_viewxml=>val_to_json( ls_desc-val ) }) - pass null there| ).
@@ -2281,13 +2281,13 @@ sep = `, ` ).
   METHOD apply_pick.
 
     DATA ls_table TYPE /z2ui5/cl_agent_snapshot=>ty_s_table.
-    TYPES temp2 TYPE STANDARD TABLE OF abap_bool WITH DEFAULT KEY.
-DATA lt_truthy TYPE temp2.
+    TYPES temp3 TYPE STANDARD TABLE OF abap_bool WITH DEFAULT KEY.
+DATA lt_truthy TYPE temp3.
     DATA lv_has_table TYPE abap_bool.
-    DATA temp7 TYPE xsdboolean.
+    DATA temp10 TYPE xsdboolean.
     DATA lv_count LIKE ls_table-row_count.
     DATA lv_single TYPE abap_bool.
-    DATA temp8 TYPE xsdboolean.
+    DATA temp11 TYPE xsdboolean.
     DATA lv_row TYPE i.
     DATA lv_field LIKE ls_table-selection_field.
         DATA temp101 LIKE LINE OF lt_truthy.
@@ -2311,11 +2311,11 @@ DATA lt_truthy TYPE temp2.
     " multi-select dialog's OK after the rows were ticked through values);
     " picking one row needs one
     READ TABLE mo_snap->mt_table INTO ls_table WITH KEY id = is_action-table. "#EC CI_SORTSEQ
-    temp7 = boolc( sy-subrc = 0 ).
-    lv_has_table = temp7.
+    temp10 = boolc( sy-subrc = 0 ).
+    lv_has_table = temp10.
     lv_count = ls_table-row_count.
-    temp8 = boolc( lv_has_table = abap_true AND ls_table-selection_mode = `Single` ).
-    lv_single = temp8.
+    temp11 = boolc( lv_has_table = abap_true AND ls_table-selection_mode = `Single` ).
+    lv_single = temp11.
     lv_row = row_index( table_id = is_action-table
                               count    = lv_count
                               row_raw  = row_raw ).
@@ -2403,7 +2403,7 @@ DATA lt_truthy TYPE temp2.
         DATA temp118 LIKE LINE OF temp117.
       DATA temp119 TYPE /z2ui5/cl_agent_session=>ty_t_param.
       DATA temp120 LIKE LINE OF temp119.
-    DATA temp9 TYPE xsdboolean.
+    DATA temp12 TYPE xsdboolean.
 
     " the event parameters a row event hands its ${$parameters>/...}
     " arguments, for the events whose parameters ARE the row: a selection
@@ -2502,8 +2502,8 @@ DATA lt_truthy TYPE temp2.
       INSERT temp120 INTO TABLE temp119.
       result-t_param = temp119.
     ENDIF.
-    temp9 = boolc( result-t_param IS NOT INITIAL ).
-    result-active = temp9.
+    temp12 = boolc( result-t_param IS NOT INITIAL ).
+    result-active = temp12.
 
   ENDMETHOD.
 
@@ -2537,8 +2537,8 @@ DATA lt_truthy TYPE temp2.
     " null here too. A context answers its sPath; anything else of an item
     " or a context (the control marshalled with all its properties) is
     " unknown, as is a parameter this client does not model
-    TYPES temp3 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_seg TYPE temp3.
+    TYPES temp4 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_seg TYPE temp4.
     DATA temp121 TYPE ty_s_pnode.
     DATA ls_node LIKE temp121.
     DATA lv_seg LIKE LINE OF lt_seg.
@@ -2617,8 +2617,8 @@ DATA lt_seg TYPE temp3.
     " the parameter a call chain starts from, as a value: an item or a
     " context is not walked into; a parameter this client does not model is
     " unknown
-    TYPES temp4 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
-DATA lt_seg TYPE temp4.
+    TYPES temp5 TYPE STANDARD TABLE OF string WITH DEFAULT KEY.
+DATA lt_seg TYPE temp5.
     DATA lv_seg LIKE LINE OF lt_seg.
           DATA ls_param TYPE /z2ui5/cl_agent_session=>ty_s_param.
           DATA temp125 TYPE /z2ui5/cl_agent_session=>ty_s_val.
