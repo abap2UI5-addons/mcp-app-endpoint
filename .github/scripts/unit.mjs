@@ -46,7 +46,7 @@ const CONFIG = {
   // checkouts under WORK; the first one is the abap2UI5 tree everything is
   // built in
   repos: [
-    { name: "abap2UI5", url: "https://github.com/abap2UI5/abap2UI5", ref: "main" },
+    { name: "abap2UI5", url: "https://github.com/abap2UI5/abap2UI5", ref: "1.153.0" },
     { name: "headless-frontend", url: "https://github.com/abap2UI5/headless-frontend", ref: "main" },
   ],
   // copied into <abap2UI5>/src/<into>/: entries relative to <from>/src -
