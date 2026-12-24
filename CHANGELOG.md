@@ -1,17 +1,12 @@
 # Changelog
 
-Every change a user of this addon can notice, newest first. A release moves
-the entries under `## Unreleased` to a `## X.Y.Z - YYYY-MM-DD` heading and
-keeps the empty `## Unreleased` heading standing above it (RELEASING.md); the
-release workflow publishes that section as the release notes, and
-`npm run check:version` / `npm run check:release` hold this file, `package.json`
-and `z2ui5_if_agent_app=>version` together.
+User-visible changes, newest first. See [RELEASING.md](RELEASING.md) for framework tags.
 
 ## Unreleased
 
-**No release yet.** Everything below is on `main` (and in the generated
-`standard` and `cloud` branches) and is what the first release, 0.1.0, will
-carry. The addon is experimental: it is verified on the transpiled runtime
+- Git tags follow the matching abap2UI5 release. The endpoint keeps its own API version.
+
+The addon is experimental: it is verified on the transpiled runtime
 and by its lint targets, not yet on a system in production use, and its API -
 `z2ui5_if_agent_app`, the MCP tool arguments, the snapshot extension
 `policy`, the settings - may still change before 1.0 (README, "Status").

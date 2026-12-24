@@ -32,8 +32,8 @@ in step with every change.
 | `.github/abaplint/` | `abap_cloud.jsonc` (excludes 03), `abap_702.jsonc` (excludes 04, downport) |
 | `.github/workflows/` | `ci`, `ci-702`, `build-rename`, `bump-deps` (callers of the shared CI template - section CI below) and this repository's own `genui-vocab`, `publish-branches`, `release` (on a tag only - RELEASING.md), `vendor-mirror` (monthly, the `src/00` copy) |
 | `.github/deps.json` | headless-frontend (`main`) pinned by commit - CI's abaplint, rename and unit take it from there; `bump-deps` moves the pin |
-| `.github/scripts/release-gate.mjs` | `npm run check:version` (every push, part of `npm run check`) / `check:release` (before a tag; `release.yaml` runs it with `--tag`) - `package.json`, `z2ui5_if_agent_app=>version` and `CHANGELOG.md` agree |
-| `CHANGELOG.md`, `RELEASING.md` | what changed (every user-visible change under `## Unreleased`), and how a release is cut: one tag `X.Y.Z`, the generated branches tagged `X.Y.Z-standard` / `X.Y.Z-cloud` |
+| `.github/scripts/release-gate.mjs` | `npm run check:version` (every push, part of `npm run check`) / `check:release` (internal API version checks) - `package.json`, `z2ui5_if_agent_app=>version` and `CHANGELOG.md` agree |
+| `CHANGELOG.md`, `RELEASING.md` | what changed (every user-visible change under `## Unreleased`), and how framework tags follow the core |
 | `.github/scripts/unit.mjs` | `npm run unit` - the ABAP Unit tests on abap2UI5's transpiled runtime, in `.unit/` (git-ignored); the `unit` job of `ci` runs it |
 | `.github/scripts/check-702.sh` | `npm run check:702` - a scratch copy of `src/` in `build/702` downported and linted with `abap_702.jsonc`; `src/` is never rewritten |
 | `.github/scripts/genui-vocab.mjs` | `npm run genui:vocab` / `genui:check` / `genui:drift` - generates `z2ui5_cl_agent_gen_vocab` from `.github/genui/portable-v1.json` (pinned copy of abap2UI5/protocol `profiles/portable-v1.json`) and the linter's UI5 metadata and icon data |
@@ -207,9 +207,9 @@ pinned by commit in the `uses:` lines and moved by `bump-deps`):
 headless-frontend (`main`) is pinned by commit in `.github/deps.json`: in CI
 `pin-deps.mjs` of the template fills `.abaplint-deps/headless-frontend` with
 that commit before abaplint and the rename run, `unit.mjs` reads the pin
-itself, and `release.yaml` checks out the same commit for its unit run. The `702` dependencies (abap2UI5 and headless-frontend) stay
-unpinned, on their own `702` branch, and abap2UI5 stays on `main` (no core
-pin). The weekly scheduled run is the canary: headless-frontend at the tip
+itself. The ABAP framework uses the shared release tags, including the
+downported -702 tag. The headless frontend follows its own 702 branch.
+The weekly scheduled run is the canary: headless-frontend at the tip
 of its `main` (`DEPS_TIP=1` for `npm run unit` on a laptop). To lint exactly
 what CI lints: `node <rap-runtime>/.github/ci/pin-deps.mjs`, `npm run check`,
 `node <rap-runtime>/.github/ci/pin-deps.mjs clean`.
