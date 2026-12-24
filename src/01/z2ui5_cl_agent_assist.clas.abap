@@ -729,7 +729,10 @@ CLASS z2ui5_cl_agent_assist IMPLEMENTATION.
     LOOP AT lt_segment INTO DATA(lv_segment).
       IF sy-tabix = 1.
         DATA(lv_attribute) = to_upper( lv_segment ).
-        ASSIGN app->(lv_attribute) TO <current>.
+        " A caller can pass a z2ui5_if_app reference. Resolve the validated
+        " binding on the app object, outside the interface namespace.
+        lo_object = app.
+        ASSIGN lo_object->(lv_attribute) TO <current>.
       ELSE.
         DATA(lo_type) = cl_abap_typedescr=>describe_by_data( <current> ).
         " a failed ASSIGN leaves <next> where the last segment put it
