@@ -9,10 +9,8 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/mcp-app-endpoint/ci.yaml?branch=main&label=CI)](https://github.com/abap2UI5-addons/mcp-app-endpoint/actions/workflows/ci.yaml)
 [![ABAP 7.02](https://img.shields.io/github/actions/workflow/status/abap2UI5-addons/mcp-app-endpoint/ci-702.yaml?branch=main&label=ABAP%207.02)](https://github.com/abap2UI5-addons/mcp-app-endpoint/actions/workflows/ci-702.yaml)
 
-> **Status: experimental - not yet in a release; details can still
-> change.** Everything described here is on `main` and in the generated
-> `standard` / `cloud` branches, and is what the first release (0.1.0,
-> [CHANGELOG.md](CHANGELOG.md)) will carry. What works: the MCP endpoint
+> **Experimental.** [Git tags](RELEASING.md) track the compatible abap2UI5 version.
+> What works: the MCP endpoint
 > with the four app tools, the agent snapshot v1 (byte-identical with the reference on its recorded sessions),
 > opt-in, policy and audit, the language model client, generative UI and the
 > in-app copilot. How it is verified: the ABAP Unit tests of every class run
@@ -128,12 +126,9 @@ COMMIT WORK.
 HTTP entry classes cannot both activate on one system (`if_http_extension`
 does not exist in ABAP Cloud, `if_http_service_extension` not on 7.50), so
 `.github/workflows/publish-branches.yaml` generates `standard` and `cloud` from
-every push to `main`. The branches move with `main`; a release tags them as
-`X.Y.Z-standard` and `X.Y.Z-cloud` ([RELEASING.md](RELEASING.md)), and
-abapGit pulls a tag like a branch - pin one to install a fixed version.
-There is no release yet (see [Status](#mcp-app-endpoint) at the top); the
-installed version is `z2ui5_if_agent_app=>version`, which abapGit shows for
-the repository.
+every push to `main`. Record the installed branch commit for a fixed snapshot.
+[Framework tags](RELEASING.md) identify compatible source revisions.
+The MCP server reports its API version through `z2ui5_if_agent_app=>version`.
 
 **Start** - the endpoint is **disabled** after installation - every tool call
 is refused until an administrator enables it.
@@ -739,8 +734,7 @@ npm run unit            # the ABAP Unit tests on abap2UI5's transpiled runtime
 
 `npm run check` runs everything but `unit` and `check:702`. Every user-visible change gets
 an entry under `## Unreleased` in [CHANGELOG.md](CHANGELOG.md);
-[RELEASING.md](RELEASING.md) is how a release is cut from it (one tag,
-`.github/workflows/release.yaml`).
+[RELEASING.md](RELEASING.md) describes the shared Git tags.
 
 `npm run check:702` (a job of the `ci` workflow) downports a scratch copy of
 `src/` in `build/702` and lints the result as 7.02 against the 702 branches of
