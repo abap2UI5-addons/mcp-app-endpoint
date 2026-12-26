@@ -256,7 +256,7 @@ CLASS /z2ui5/cl_agent_copilot IMPLEMENTATION.
     DATA temp6 TYPE string_table.
     DATA lt_value LIKE temp6.
     DATA ls_value LIKE LINE OF ms_proposal-t_value.
-      DATA temp7 TYPE string.
+      DATA temp7 TYPE /z2ui5/cl_agent_assist=>ty_s_value-label.
       DATA temp2 LIKE LINE OF lt_value.
     DATA temp8 TYPE string.
     DATA temp3 TYPE string.
